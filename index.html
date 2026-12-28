@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forge India — Complete Gym Exercise Library &amp; Indian Diets</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            base: '#0c0e12',
+            surface: '#141820',
+            surface2: '#1c222d',
+            line: '#262d3a',
+            accent: '#f59e0b',
+            accentHover: '#d97706',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #0c0e12; color: #f1f5f9; font-family: 'Inter', system-ui, sans-serif; }
+    .tier-sp { background: linear-gradient(135deg, #f59e0b, #ea580c); color: #0c0e12; }
+    .tier-s { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0c0e12; }
+    .tier-a { background: #10b981; color: #052e16; }
+    .tier-b { background: #3b82f6; color: #eff6ff; }
+    .tier-c { background: #64748b; color: #f8fafc; }
+    .tier-d { background: #f97316; color: #fff7ed; }
+    .indian-dot-veg {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 15px; height: 15px; border: 1.5px solid #22c55e; border-radius: 3px; background: rgba(12,14,18,0.9);
+    }
+    .indian-dot-veg::after { content: ''; width: 7px; height: 7px; border-radius: 9999px; background: #22c55e; }
+    .indian-dot-nonveg {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 15px; height: 15px; border: 1.5px solid #ef4444; border-radius: 3px; background: rgba(12,14,18,0.9);
+    }
+    .indian-dot-nonveg::after { content: ''; width: 7px; height: 7px; border-radius: 9999px; background: #ef4444; }
+    .card-hover { transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+    .card-hover:hover { transform: translateY(-2px); border-color: #f59e0b80; box-shadow: 0 12px 28px -10px rgba(0,0,0,0.65); }
+    .swatch-btn { transition: all 0.16s ease; }
+    .swatch-btn.active { border-color: #f59e0b; background-color: rgba(245,158,11,0.14); box-shadow: 0 0 0 1px #f59e0b; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500/30 selection:text-amber-100">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-50 bg-base/90 backdrop-blur-md border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <button data-nav="home" class="flex items-center gap-2.5 text-left group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-amber-500 text-base flex items-center justify-center font-extrabold shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+          <i data-lucide="dumbbell" class="w-5 h-5"></i>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold tracking-tight text-base text-white">FORGE <span class="text-amber-400">INDIA</span></div>
+          <div class="text-[10px] uppercase tracking-widest text-slate-400 font-medium hidden sm:block">Complete Library · Desi Kitchen</div>
+        </div>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-1" id="desktopNav">
+        <button data-nav="home" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition">Home</button>
+        <button data-nav="workouts" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition">Workouts</button>
+        <button data-nav="diets" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition">Diets</button>
+        <button data-nav="coach" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium transition">Coach's Desk</button>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="savedToggleBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line bg-surface hover:border-amber-500/60 text-xs sm:text-sm font-medium text-slate-200 transition">
+          <i data-lucide="bookmark" class="w-4 h-4 text-amber-400"></i>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="savedCountBadge" class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-bold">0</span>
+        </button>
+        <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border border-line bg-surface text-slate-200" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileNav" class="hidden md:hidden border-t border-line bg-surface px-4 py-3 space-y-1">
+      <button data-nav="home" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Home</button>
+      <button data-nav="workouts" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Workouts</button>
+      <button data-nav="diets" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Diets</button>
+      <button data-nav="coach" class="mobile-nav-link w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium">Coach's Desk</button>
+    </div>
+  </header>
+
+  <main id="appRoot" class="flex-1"></main>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-surface2 border border-amber-500/50 text-white px-4 py-2.5 rounded-xl shadow-2xl text-sm font-medium flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-amber-400"></i>
+    <span id="toastMsg">Saved</span>
+  </div>
+
+  <footer class="border-t border-line bg-surface/60 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+      <div>
+        <div class="font-bold text-slate-200 mb-1">Forge India — Complete Gym Exercise &amp; Indian Nutrition Library</div>
+        <p>Exercise rankings grounded in Jeff Nippard science-based tier lists (BarBend, FitnessVolt, BOXROX, Generation Iron) &amp; ACE Fitness EMG studies. Indian recipe macros reflect IFCT 2017 / YourTrainer, DietGhar, Meatigo, EZMeal &amp; MixAndMatchProtein estimates.</p>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
+        <button data-nav="workouts" class="hover:text-amber-400 transition">Workouts</button>
+        <button data-nav="diets" class="hover:text-amber-400 transition">Diets</button>
+        <button data-nav="coach" class="hover:text-amber-400 transition">Coach's Desk</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---- 20 DISTINCT GENERATED IMAGES (compressed & inlined to base64 at build) ----
+    const IMG = {
+      hero: "assets/images/hero.jpg",
+      chest: "assets/images/chest.jpg",
+      back: "assets/images/back.jpg",
+      row: "assets/images/row.jpg",
+      legs: "assets/images/legs.jpg",
+      lunge: "assets/images/lunge.jpg",
+      shoulders: "assets/images/shoulders.jpg",
+      ohp: "assets/images/ohp.jpg",
+      biceps: "assets/images/biceps.jpg",
+      triceps: "assets/images/triceps.jpg",
+      core: "assets/images/core.jpg",
+      warmup: "assets/images/warmup.jpg",
+      paneer: "assets/images/paneer.jpg",
+      chicken: "assets/images/chicken.jpg",
+      soya: "assets/images/soya.jpg",
+      chilla: "assets/images/chilla.jpg",
+      eggs: "assets/images/eggs.jpg",
+      fish: "assets/images/fish.jpg",
+      rajma: "assets/images/rajma.jpg",
+      sprouts: "assets/images/sprouts.jpg"
+    };
+
+    const TIER_ORDER = { 'S+': 1, 'S': 2, 'A': 3, 'B': 4, 'C': 5, 'D': 6 };
+    const DIFF_ORDER = { 'Beginner': 1, 'Intermediate': 2, 'Advanced': 3 };
+
+    // Helper to build Amazon-style Exercise Families + Variations concisely with rich details
+    function makeVar(id, label, name, equip, bias, tier, rating, diff, sets, reps, rest, img, cue, note) {
+      return { id, label, name, equipment: equip, muscleBias: bias, tier, rating, difficulty: diff, sets, reps, rest, image: img, extraCue: cue, coachNote: note };
+    }
+
+    const EXERCISE_FAMILIES = [
+      // ==================== CHEST (6 Families, 20 Variations) ====================
+      {
+        id: 'machine-chest-press', name: 'Machine Chest Press', bodyPart: 'Chest',
+        primaryMuscles: ['Pectoralis Major (Mid & Lower)'], secondaryMuscles: ['Anterior Deltoids', 'Triceps'],
+        sourceNote: 'S+ Tier (#1 overall chest hypertrophy pick) — Jeff Nippard / BarBend.',
+        whyRanked: 'Fixed pressing path eliminates stability bottlenecks so you can safely push close to true failure with smooth tension and effortless overload.',
+        howTo: ['Adjust seat so handles align with mid-chest.', 'Pin shoulder blades back and down into the pad.', 'Press smoothly short of hard lockout and squeeze chest.', 'Lower under a 2–3 sec eccentric to a deep controlled stretch.'],
+        warmup: '2 ramp-up sets: 12 reps at ~40% weight, then 6 reps at ~70% weight.',
+        mistakes: ['Flaring elbows straight out at 90°', 'Rolling shoulders forward off the pad', 'Bouncing out of the bottom stretch'],
+        variations: [
+          makeVar('converging', 'Converging Plate-Loaded', 'Converging Plate-Loaded Chest Press', 'Plate-Loaded Machine', 'Overall Mid-Chest (Deep Stretch)', 'S+', 4.9, 'Beginner', '3–4', '8–12', '2 min', IMG.chest, 'Handles arc inward at the top for peak pec contraction.', 'Gold standard for safe heavy pressing without a spotter.'),
+          makeVar('selectorized', 'Selectorized Pin-Stack', 'Selectorized Seated Chest Press', 'Pin-Stack Machine', 'Mid-Chest & Front Delts', 'S', 4.7, 'Beginner', '3', '10–12', '90 sec', IMG.chest, 'Use the foot pedal (if available) to start safely in the stretched position.', 'Ideal for drop sets at the end of Push day.'),
+          makeVar('single-arm', 'Single-Arm Machine', 'Single-Arm Machine Chest Press', 'Chest Press Machine', 'Unilateral Pec Focus', 'A', 4.5, 'Intermediate', '3', '10–12/arm', '60 sec', IMG.chest, 'Brace core tightly and rotate torso slightly away for deeper adduction.', 'Fixes left-to-right chest imbalances fast.')
+        ]
+      },
+      {
+        id: 'flat-bench-press', name: 'Flat Bench Press', bodyPart: 'Chest',
+        primaryMuscles: ['Pectoralis Major (Mid)'], secondaryMuscles: ['Anterior Deltoids', 'Triceps'],
+        sourceNote: 'A-Tier hypertrophy picks — Jeff Nippard / BarBend & EMG studies (Fitness.ee).',
+        whyRanked: 'Classic strength and hypertrophy pillar. Dumbbells allow deeper stretch (~87% EMG) while barbell excels at simple strength overload (~85% EMG).',
+        howTo: ['Retract shoulder blades and plant feet flat for stable leg drive.', 'Lower with elbows tucked roughly 45° until a solid chest stretch.', 'Drive up smoothly while keeping glutes glued to the bench.'],
+        warmup: 'Empty bar/light DB x 12, then 50% x 6, 75% x 3.',
+        mistakes: ['Bouncing the bar off sternum', 'Flaring elbows to 90°', 'Skipping safety bars when going heavy'],
+        variations: [
+          makeVar('db-flat', 'Dumbbell', 'Flat Dumbbell Bench Press', 'Dumbbells & Flat Bench', 'Mid-Chest (Deeper Stretch)', 'A', 4.8, 'Intermediate', '3–4', '8–12', '2 min', IMG.chest, 'Let dumbbells sink slightly deeper past ribcage than a barbell.', 'Best free-weight flat press for muscle growth.'),
+          makeVar('bb-flat', 'Barbell', 'Flat Barbell Bench Press', 'Barbell & Flat Bench', 'Overall Chest & Raw Strength', 'A', 4.6, 'Intermediate', '3–4', '5–8', '2.5–3 min', IMG.chest, 'Touch lower chest/nipple line with vertical forearms.', 'Unbeatable benchmark for progressive overload tracking.'),
+          makeVar('smith-flat', 'Smith Machine', 'Flat Smith Machine Bench Press', 'Smith Machine & Bench', 'Mid-Chest (High Stability)', 'A', 4.6, 'Beginner', '3', '8–12', '2 min', IMG.chest, 'Set bench so the bar lands right across the lower sternum.', 'Lets you push safely right up to failure solo.'),
+          makeVar('floor-press', 'Floor Press', 'Barbell / DB Floor Press', 'Barbell or Dumbbells', 'Mid-Range Lockout & Triceps', 'C', 3.9, 'Intermediate', '3', '6–10', '2 min', IMG.chest, 'Pause triceps softly on the floor for 1 sec before pressing.', 'Solid for lockout strength or cranky shoulders.')
+        ]
+      },
+      {
+        id: 'incline-press', name: 'Incline Chest Press', bodyPart: 'Chest',
+        primaryMuscles: ['Upper Chest (Clavicular Pec)'], secondaryMuscles: ['Anterior Deltoids', 'Triceps'],
+        sourceNote: 'A-Tier upper-chest builders — Jeff Nippard & EMG (~91% fiber activation for incline DB).',
+        whyRanked: 'A 30°–45° bench angle emphasizes the upper pectoral fibers that give the chest that full, athletic upper shelf.',
+        howTo: ['Set bench to 30° (preferred) to 45°.', 'Tuck elbows to ~45°, shoulders pinned back.', 'Lower under control to upper chest/collarbone line and press smoothly.'],
+        warmup: 'Arm circles + 1 light set of 12 reps.',
+        mistakes: ['Setting bench at 60° (turns into shoulder press)', 'Lifting hips off the seat'],
+        variations: [
+          makeVar('incline-db', 'Dumbbell', 'Incline Dumbbell Bench Press', 'Dumbbells & Adjustable Bench', 'Upper Chest (Max Stretch)', 'A', 4.8, 'Intermediate', '3–4', '8–12', '2 min', IMG.chest, 'Slightly angle handles ~30° inward for comfortable shoulders.', 'My #1 free-weight pick for building upper chest.'),
+          makeVar('incline-smith', 'Smith Machine', 'Incline Smith Machine Press', 'Smith Machine & Bench', 'Upper Chest (Pure Hypertrophy)', 'A', 4.7, 'Beginner', '3', '8–12', '2 min', IMG.chest, 'Align bar path directly over upper pecs.', 'Zero stabilization leak—pure upper-chest burn.'),
+          makeVar('incline-bb', 'Barbell', 'Incline Barbell Bench Press', 'Barbell & Incline Bench', 'Upper Chest & Strength', 'A', 4.6, 'Intermediate', '3–4', '6–10', '2.5 min', IMG.chest, 'Lower cleanly to ~2 inches below collarbone.', 'Classic heavy compound for upper-shelf thickness.')
+        ]
+      },
+      {
+        id: 'pec-flye', name: 'Pec Flye / Crossover', bodyPart: 'Chest',
+        primaryMuscles: ['Pectoralis Major (Full Adduction)'], secondaryMuscles: ['Anterior Deltoids'],
+        sourceNote: 'Seated Cable Flye S-Tier; Pec Deck, Crossover & DB Flye A-Tier — Jeff Nippard / BarBend.',
+        whyRanked: 'Isolates chest adduction without triceps fatigue; cables and pec decks maintain continuous tension through both stretch and peak squeeze.',
+        howTo: ['Keep a slight soft bend in elbows locked throughout the arc.', 'Open wide for a deep pec stretch without shoulder discomfort.', 'Sweep hands together smoothly in front of sternum.'],
+        warmup: '1 light set of 15 slow reps.',
+        mistakes: ['Bending elbows into a press', 'Swinging torso forward'],
+        variations: [
+          makeVar('seated-cable', 'Seated Cable', 'Seated Cable Pec Flye', 'Dual Cable & Upright Bench', 'Overall Chest (S-Tier)', 'S', 4.9, 'Intermediate', '3', '12–15', '90 sec', IMG.chest, 'Seated back support keeps tension 100% locked onto pecs.', 'Best isolation movement for chest growth.'),
+          makeVar('pec-deck', 'Pec Deck', 'Pec Deck Machine Flye', 'Pec Deck Machine', 'Overall Chest (Beginner Friendly)', 'A', 4.7, 'Beginner', '3', '12–15', '90 sec', IMG.chest, 'Adjust seat so arms stay level with mid-chest.', 'Effortless setup and crisp squeeze at the center.'),
+          makeVar('standing-cable', 'Standing Crossover', 'Standing Cable Crossover', 'Dual Cable Pulleys', 'Lower/Mid Chest Angle', 'A', 4.6, 'Beginner', '3', '12–15', '90 sec', IMG.chest, 'High-to-low hits lower chest; low-to-high hits upper.', 'Great finishing pump exercise.'),
+          makeVar('db-flye', 'Flat Dumbbell', 'Dumbbell Chest Flye', 'Dumbbells & Flat Bench', 'Deep Stretched Position', 'A', 4.4, 'Intermediate', '3', '10–15', '90 sec', IMG.chest, 'Stop the arc ~3/4 of the way up where tension stays high.', 'Keep load light and enjoy the deep bottom stretch.')
+        ]
+      },
+      {
+        id: 'decline-press', name: 'Decline Chest Press', bodyPart: 'Chest',
+        primaryMuscles: ['Lower Chest (Costal Pec)'], secondaryMuscles: ['Triceps', 'Front Delts'],
+        sourceNote: 'B-Tier — Jeff Nippard / BarBend (shorter ROM vs. flat/incline); high EMG recruitment (~93% DB decline).',
+        whyRanked: 'Comfortable shoulder angle and strong lower-pec feel, though flat presses and dips offer longer ROM.',
+        howTo: ['Secure ankles safely under pads.', 'Lower weight smoothly to lower chest.', 'Press up smoothly without snapping elbows.'],
+        warmup: '1 light set of 10–12 reps.',
+        mistakes: ['Overloading without a spotter', 'Rushing the eccentric'],
+        variations: [
+          makeVar('dec-db', 'Dumbbell', 'Decline Dumbbell Press', 'Dumbbells & Decline Bench', 'Lower Chest (93% EMG)', 'B', 4.2, 'Intermediate', '3', '8–12', '2 min', IMG.chest, 'Dumbbells give extra depth over the barbell version.', 'Good swap if flat barbell bothers your shoulders.'),
+          makeVar('dec-bb', 'Barbell', 'Decline Barbell Bench Press', 'Barbell & Decline Bench', 'Lower Chest Strength', 'B', 4.0, 'Intermediate', '3', '8–10', '2 min', IMG.chest, 'Keep wrists stacked directly over elbows.', 'Solid optional accessory.')
+        ]
+      },
+      {
+        id: 'dips-pushups', name: 'Dips & Push-Ups', bodyPart: 'Chest',
+        primaryMuscles: ['Lower & Overall Chest'], secondaryMuscles: ['Triceps', 'Front Delts', 'Core'],
+        sourceNote: 'Dips & Deficit Push-Ups A-Tier; Banded B-Tier; Standard C-Tier — Jeff Nippard.',
+        whyRanked: 'Accessible anywhere and incredible for scapular freedom, with deficit/weighted variations scaling easily.',
+        howTo: ['Brace core like a rigid plank.', 'Lower chest deep between handles/floor with elbows ~45°.', 'Drive smoothly back to full protraction at the top.'],
+        warmup: '10 arm circles + 8 easy kneeling/incline push-ups.',
+        mistakes: ['Sagging hips in push-ups', 'Dropping recklessly into bottom of dips'],
+        variations: [
+          makeVar('chest-dips', 'Chest Dips', 'Chest-Focused Parallel Bar Dips', 'Dip Station (Weighted Optional)', 'Lower Chest (Deep Stretch)', 'A', 4.6, 'Intermediate', '3', '8–15', '2 min', IMG.chest, 'Lean torso ~25°–30° forward to bias chest over triceps.', 'Add a dip belt once you hit 12+ strict reps.'),
+          makeVar('deficit-pushup', 'Deficit Push-Up', 'Deficit Push-Up (Hands Elevated)', 'Push-Up Handles or Plates', 'Mid/Lower Chest Stretch', 'A', 4.5, 'Intermediate', '3', '12–20', '90 sec', IMG.chest, 'Hands on dumbbells/blocks let chest sink deeper than floor.', 'Home-gym champion for serious chest growth.'),
+          makeVar('banded-pushup', 'Banded Push-Up', 'Resistance-Banded Push-Up', 'Loop Resistance Band', 'Overall Chest + Lockout', 'B', 4.2, 'Intermediate', '3', '12–15', '90 sec', IMG.chest, 'Wrap band across upper back for extra overload at top.', 'Awesome finisher superset after bench pressing.'),
+          makeVar('standard-pushup', 'Standard Push-Up', 'Bodyweight Push-Up', 'Bodyweight', 'Overall Chest & Core', 'C', 4.0, 'Beginner', '3', '15–25', '60 sec', IMG.chest, 'Chest to floor, full pause, crisp lockout.', 'Best foundation move for beginners.')
+        ]
+      },
+
+      // ==================== BACK (7 Families, 22 Variations) ====================
+      {
+        id: 'lat-pulldown', name: 'Lat Pulldown', bodyPart: 'Back',
+        primaryMuscles: ['Latissimus Dorsi'], secondaryMuscles: ['Teres Major', 'Biceps', 'Mid-Traps'],
+        sourceNote: 'S+ & S-Tier back builders — Jeff Nippard (FitnessVolt / BOXROX / TML).',
+        whyRanked: 'Delivers massive overhead lat stretch, ultra-smooth cable resistance, and effortless progressive overload for every experience level.',
+        howTo: ['Lock thighs tight under pad, chest tall.', 'Drive elbows down toward hips—not pulling with hands.', 'Allow arms to extend fully overhead on every rep for max stretch.'],
+        warmup: '10 scapular pull-downs + 1 light set of 12 reps.',
+        mistakes: ['Leaning far back and turning it into a row', 'Shrugging traps at the bottom'],
+        variations: [
+          makeVar('neutral-close', 'Close Neutral-Grip', 'Neutral-Grip Close Lat Pulldown', 'Cable Machine (MAG/V-Handle)', 'Lower & Mid Lats (S+)', 'S+', 4.9, 'Beginner', '3–4', '8–12', '2 min', IMG.back, 'Keep elbows tucked close in front of ribs.', 'Jeff Nippard’s top lat-building choice.'),
+          makeVar('wide-overhand', 'Wide-Grip', 'Wide-Grip Lat Pulldown', 'Cable Machine (Wide Bar)', 'Upper Lats & V-Taper', 'S', 4.8, 'Beginner', '3–4', '10–12', '90 sec', IMG.back, 'Pull smoothly to upper chest/collarbone.', 'Classic width builder for your back.'),
+          makeVar('half-kneeling-1arm', '1-Arm Half-Kneeling', 'Half-Kneeling 1-Arm Lat Pulldown', 'High Cable (D-Handle)', 'Unilateral Lat Sweep', 'S', 4.7, 'Intermediate', '3', '10–12/arm', '60 sec', IMG.back, 'Drive elbow down toward same-side hip pocket.', 'Fixes left-right lat asymmetries quickly.'),
+          makeVar('cross-body', 'Cross-Body Pulldown', 'Cross-Body Single-Arm Pulldown', 'High Cable (D-Handle)', 'Peak Lat Fiber Alignment', 'A', 4.6, 'Intermediate', '3', '10–12/arm', '60 sec', IMG.back, 'Line cable up diagonally directly with your lat fibers.', 'Incredible mind-muscle connection.')
+        ]
+      },
+      {
+        id: 'chest-supported-row', name: 'Chest-Supported Row', bodyPart: 'Back',
+        primaryMuscles: ['Mid-Back (Rhomboids, Mid/Lower Traps)'], secondaryMuscles: ['Lats', 'Rear Delts', 'Biceps'],
+        sourceNote: 'S-Tier (#1 overall back hypertrophy pick) — Jeff Nippard / BOXROX / BarBend.',
+        whyRanked: 'Chest pad eliminates lower-back fatigue and cheating momentum so every ounce of effort builds a thicker upper and mid-back.',
+        howTo: ['Press chest flat on pad with arms hanging fully stretched.', 'Row elbows back while squeezing shoulder blades tightly.', 'Pause at top, then let shoulders protract gently at the bottom.'],
+        warmup: '1 light set of 12–15 focusing on full stretch.',
+        mistakes: ['Heaving chest off the pad', 'Cutting bottom stretch short'],
+        variations: [
+          makeVar('tbar-supported', 'T-Bar Machine', 'Chest-Supported T-Bar Row', 'Chest-Supported T-Bar', 'Mid-Back Thickness (S-Tier)', 'S', 4.9, 'Beginner', '3–4', '8–12', '2 min', IMG.row, 'Flared grip hits traps/rear delts; narrow hits lats.', 'King of back thickness with zero low-back stress.'),
+          makeVar('incline-db-row', 'Incline DB Row', 'Incline Bench Dumbbell Row', 'Dumbbells & 45° Bench', 'Upper Back & Lats', 'S', 4.7, 'Beginner', '3', '10–12', '90 sec', IMG.row, 'Set bench ~30°–45° and let dumbbells pull shoulders forward.', 'Best alternative when machines are busy.'),
+          makeVar('machine-wide', 'Wide Plate-Loaded', 'Wide-Grip Machine Row', 'Plate-Loaded Row Machine', 'Rhomboids & Rear Delts', 'S', 4.8, 'Beginner', '3', '10–12', '90 sec', IMG.row, 'Keep elbows flared ~60° to crush upper back.', 'Pure upper-shelf back meat builder.')
+        ]
+      },
+      {
+        id: 'cable-row', name: 'Seated Cable Row', bodyPart: 'Back',
+        primaryMuscles: ['Mid-Back', 'Lats'], secondaryMuscles: ['Rear Delts', 'Biceps', 'Erectors'],
+        sourceNote: 'S-Tier — Jeff Nippard / FitnessVolt; ~83% lat EMG activation (Fitness.ee).',
+        whyRanked: 'Smooth continuous horizontal tension with instant grip swaps to bias either lat sweep or upper-back thickness.',
+        howTo: ['Sit tall, slight knee bend, braced core.', 'Allow a controlled forward stretch at start.', 'Pull smoothly into lower ribs/navel without swinging backward.'],
+        warmup: '1 light set of 12 reps.',
+        mistakes: ['Violently rocking torso backward', 'Rounding lumbar spine'],
+        variations: [
+          makeVar('wide-cable-row', 'Wide-Grip Bar', 'Wide-Grip Seated Cable Row', 'Cable Row (Wide Handle)', 'Upper Back & Rear Delts', 'S', 4.8, 'Beginner', '3', '10–12', '90 sec', IMG.back, 'Pull bar toward lower chest with elbows flared.', 'Jeff Nippard S-tier horizontal upper-back pull.'),
+          makeVar('close-v-row', 'Close V-Handle', 'Close Neutral-Grip Cable Row', 'Cable Row (V-Handle)', 'Lats & Mid-Back', 'S', 4.7, 'Beginner', '3', '10–12', '90 sec', IMG.back, 'Tuck elbows snug to sides and drive toward belly button.', 'Classic staple for dense mid-back.'),
+          makeVar('1arm-cable-row', 'Single-Arm Cable', 'Single-Arm Seated Cable Row', 'Cable Row (D-Handle)', 'Unilateral Lat Focus', 'A', 4.6, 'Intermediate', '3', '10–12/arm', '60 sec', IMG.back, 'Allow a slight torso rotation forward into the stretch.', 'Deep stretch + balanced arm strength.')
+        ]
+      },
+      {
+        id: 'pullup-chinup', name: 'Pull-Up & Chin-Up', bodyPart: 'Back',
+        primaryMuscles: ['Latissimus Dorsi', 'Teres Major'], secondaryMuscles: ['Biceps', 'Core', 'Mid-Back'],
+        sourceNote: 'Neutral-Grip Pull-Up S-Tier; Wide Pull-Up A-Tier; Chin-Up B-Tier — BOXROX / Jeff Nippard.',
+        whyRanked: 'Incredible closed-chain bodyweight compound that builds functional upper-body strength and lat width.',
+        howTo: ['Start from a dead hang with shoulders depressed away from ears.', 'Pull chest smoothly toward the bar leading with elbows.', 'Lower all the way down under full control.'],
+        warmup: '10 dead-hang scapular shrugs + assisted reps.',
+        mistakes: ['Kipping/swinging legs', 'Half-reps not reaching full hang'],
+        variations: [
+          makeVar('neutral-pullup', 'Neutral-Grip', 'Neutral-Grip Pull-Up', 'Parallel Pull-Up Handles', 'Lats & Brachialis (S-Tier)', 'S', 4.8, 'Intermediate', '3', '6–12', '2 min', IMG.back, 'Palms facing each other saves elbows & shoulders.', 'Highest-ranked bodyweight vertical pull.'),
+          makeVar('wide-pullup', 'Wide-Grip', 'Wide-Grip Pull-Up', 'Pull-Up Bar', 'Upper Lats & Width', 'A', 4.7, 'Intermediate', '3', '6–10', '2 min', IMG.back, 'Drive chest to bar with slight arch.', 'Classic benchmark of relative strength.'),
+          makeVar('chinup', 'Chin-Up', 'Supinated Chin-Up', 'Pull-Up Bar (Underhand)', 'Lats & Biceps Builder', 'B', 4.4, 'Intermediate', '3', '6–12', '2 min', IMG.back, 'Great for hitting biceps alongside lats.', 'Bonus bicep growth every Pull day.')
+        ]
+      },
+      {
+        id: 'free-weight-row', name: 'Free-Weight Rows', bodyPart: 'Back',
+        primaryMuscles: ['Lats', 'Rhomboids', 'Erectors'], secondaryMuscles: ['Rear Delts', 'Biceps', 'Forearms'],
+        sourceNote: 'Deficit Pendlay & 1-Arm DB Row A-Tier; Barbell Row ~93% EMG (Fitness.ee) / B-Tier stability (Jeff Nippard).',
+        whyRanked: 'Heavy total-body rowing power for building dense back musculature and hip-hinge toughness.',
+        howTo: ['Maintain a strong flat spine hinge.', 'Pull weight steadily toward lower chest/hip.', 'Lower cleanly keeping core braced.'],
+        warmup: '10 bodyweight good mornings + light bar x 10.',
+        mistakes: ['Standing upright and shrugging', 'Jerking torso upward'],
+        variations: [
+          makeVar('deficit-pendlay', 'Deficit Pendlay', 'Deficit Pendlay Row', 'Barbell + Standing Plates', 'Explosive Mid-Back & Lats (A)', 'A', 4.6, 'Advanced', '3', '6–8', '2.5 min', IMG.row, 'Stand on 15–20 kg plates for deeper lat stretch.', 'Brings Pendlay power into hypertrophy territory.'),
+          makeVar('1arm-db-row', '1-Arm Dumbbell', 'Single-Arm Dumbbell Row', 'Dumbbell & Bench', 'Lats (Unilateral Stretch)', 'A', 4.7, 'Beginner', '3', '10–12/arm', '90 sec', IMG.row, 'Arc the dumbbell backward toward your hip pocket.', 'Use a strap on heavy sets so grip doesn’t fail first.'),
+          makeVar('bb-bent-row', 'Conventional Barbell', 'Bent-Over Barbell Row', 'Barbell', 'Overall Back (93% EMG)', 'B', 4.3, 'Intermediate', '3–4', '6–10', '2 min', IMG.row, 'Hold steady ~45° torso angle.', 'Iconic strength builder—just watch lower-back fatigue.'),
+          makeVar('yates-row', 'Yates Row', 'Yates Underhand Row', 'Barbell (Supinated)', 'Lower Lats & Traps', 'B', 4.1, 'Intermediate', '3', '8–12', '2 min', IMG.row, 'Slightly more upright (~60°) underhand grip.', 'Lets you handle heavy loads comfortably.')
+        ]
+      },
+      {
+        id: 'landmine-pullover', name: 'Landmine & Pullover', bodyPart: 'Back',
+        primaryMuscles: ['Lats', 'Upper Back', 'Rear Delts'], secondaryMuscles: ['Teres Major', 'Serratus'],
+        sourceNote: 'Meadows Row S-Tier; Cable Lat Pullover A-Tier; DB Pullover C-Tier — BOXROX / Jeff Nippard.',
+        whyRanked: 'Unique shoulder-extension arcs let you smoke the lats independently of your biceps.',
+        howTo: ['Maintain tight core brace and focus on pulling with elbows.', 'Pause briefly in the stretched starting position.'],
+        warmup: '1 light set of 12 reps.',
+        mistakes: ['Using triceps to press on pullovers', 'Twisting spine aggressively'],
+        variations: [
+          makeVar('meadows-row', 'Meadows Row', 'Landmine Meadows Row', 'Landmine Barbell', 'Upper Back & Lats (S-Tier)', 'S', 4.7, 'Intermediate', '3', '8–12/arm', '90 sec', IMG.row, 'Stand perpendicular, use strap, flare elbow high and back.', 'Hidden gem—huge upper-back stretch.'),
+          makeVar('cable-pullover', 'Cable Pullover', 'Straight-Arm Cable Lat Pullover', 'High Cable (Rope or Bar)', 'Lats Isolation (A-Tier)', 'A', 4.6, 'Beginner', '3', '12–15', '60 sec', IMG.back, 'Keep slight bend in elbows; sweep hands down to thighs.', 'Pure lat isolation with zero bicep fatigue.'),
+          makeVar('db-pullover', 'DB Pullover', 'Dumbbell Lat Pullover', 'Dumbbell & Bench', 'Lat Stretch', 'C', 4.0, 'Beginner', '3', '10–12', '90 sec', IMG.chest, 'Stops tension at top—great as stretch finisher.', 'Good home-gym alternative to cables.')
+        ]
+      },
+      {
+        id: 'facepull-hinge', name: 'Face Pull & Lower Back', bodyPart: 'Back',
+        primaryMuscles: ['Rear Delts', 'Mid-Traps', 'Erectors'], secondaryMuscles: ['Rotator Cuff', 'Glutes', 'Hamstrings'],
+        sourceNote: 'Lying Face Pull A-Tier; 45° Back Ext S-Tier glutes/low back; Deadlift C-Tier back / B-Tier glutes.',
+        whyRanked: 'Posture-saving upper-back pulls plus spinal-erector strength builders.',
+        howTo: ['Keep neck neutral and control every rep smoothly.', 'Avoid hyperextending the lumbar spine.'],
+        warmup: 'Light band pull-aparts + bodyweight hinges.',
+        mistakes: ['Turning face pulls into ego-heavy rows', 'Rounding lower back on deadlifts'],
+        variations: [
+          makeVar('lying-facepull', 'Lying Face Pull', 'Lying Cable Rope Face Pull', 'Cable + Bench', 'Rear Delts & Mid-Traps (A)', 'A', 4.6, 'Beginner', '3', '12–15', '60 sec', IMG.shoulders, 'Lying down removes balance issues completely.', 'Upgraded shoulder-health & posture staple.'),
+          makeVar('back-ext-45', '45° Back Extension', '45° Hyperextension', 'Roman Chair', 'Lower Back & Glutes (S)', 'S', 4.7, 'Beginner', '3', '10–15', '90 sec', IMG.legs, 'Round upper back slightly to bias glutes, flat for erectors.', 'Best low-fatigue posterior-chain builder.'),
+          makeVar('conv-deadlift', 'Deadlift', 'Conventional Barbell Deadlift', 'Barbell', 'Total Posterior Strength', 'C', 4.3, 'Advanced', '2–3', '4–6', '3 min', IMG.legs, 'Pull slack, brace hard, push floor away with legs.', 'B-tier glutes / C-tier lats—train mainly for strength.')
+        ]
+      },
+
+      // ==================== LEGS (9 Families, 25 Variations) ====================
+      {
+        id: 'squat-family', name: 'Squat Variations', bodyPart: 'Legs',
+        primaryMuscles: ['Quadriceps', 'Glutes'], secondaryMuscles: ['Adductors', 'Core', 'Upper Back'],
+        sourceNote: 'Back Squat & Smith Squat S-Tier; Front & Low-Bar A-Tier — Jeff Nippard / Generation Iron.',
+        whyRanked: 'Unmatched tension in the deepest stretched hole with reliable progression for both quad sweep and total-body strength.',
+        howTo: ['Brace deep into your belly before descending.', 'Break parallel with knees tracking smoothly over toes.', 'Drive evenly through mid-foot with a tall chest.'],
+        warmup: 'Squat-to-stand + empty bar x 10 + ramp sets.',
+        mistakes: ['Cutting depth short', 'Heels popping off floor', 'Caving knees inward'],
+        variations: [
+          makeVar('high-bar-sq', 'High-Bar Back', 'High-Bar Barbell Back Squat', 'Barbell & Power Rack', 'Quads & Glutes (S-Tier)', 'S', 4.8, 'Intermediate', '3–4', '5–8', '3 min', IMG.legs, 'Bar sits high on upper traps for upright quad drive.', 'Classic cornerstone of leg day.'),
+          makeVar('smith-sq', 'Smith Machine', 'Smith Machine Squat', 'Smith Machine', 'Quads (Push Safely to Failure)', 'S', 4.8, 'Beginner', '3', '6–10', '2.5 min', IMG.legs, 'Step slightly forward; squat deep with zero balance worry.', 'Phenomenal pure hypertrophy quad builder.'),
+          makeVar('front-sq', 'Front Squat', 'Barbell Front Squat', 'Barbell & Rack', 'Upright Quad Emphasis', 'A', 4.6, 'Advanced', '3', '6–8', '2.5 min', IMG.legs, 'Keep elbows high to protect torso posture.', 'Crucial for upper-back rigidity and deep quads.'),
+          makeVar('low-bar-sq', 'Low-Bar Back', 'Low-Bar Barbell Back Squat', 'Barbell & Rack', 'Glutes & Max Strength', 'A', 4.5, 'Advanced', '3–4', '4–6', '3 min', IMG.legs, 'Bar rests on rear delts; slight forward lean moves more weight.', 'Powerlifting strength champion.'),
+          makeVar('goblet-sq', 'Goblet Squat', 'Dumbbell Goblet Squat', 'Single Dumbbell', 'Beginner Quad Pattern', 'B', 4.2, 'Beginner', '3', '10–15', '90 sec', IMG.legs, 'Hold DB tight against chest and drop elbows inside knees.', 'Fastest way to learn deep squat mechanics.')
+        ]
+      },
+      {
+        id: 'hack-pendulum', name: 'Hack & Pendulum Squat', bodyPart: 'Legs',
+        primaryMuscles: ['Quadriceps (All 4 Heads)'], secondaryMuscles: ['Glutes', 'Adductors'],
+        sourceNote: 'Hack Squat S+ Tier (#1 overall quad exercise); Pendulum Squat S-Tier — Jeff Nippard / BarBend.',
+        whyRanked: 'Locks your torso rigidly against the pad so you can safely bury every rep deep and grow massive quads with zero lower-back bottleneck.',
+        howTo: ['Keep back and head pressed flat against the pad.', 'Descend all the way until calves touch hamstrings.', 'Drive forcefully without locking knees brutally.'],
+        warmup: 'Empty sled x 12 + 1–2 progressive ramp sets.',
+        mistakes: ['Stopping above parallel', 'Tailbone curling off pad'],
+        variations: [
+          makeVar('hack-sq', 'Hack Squat', 'Linear Hack Squat', 'Hack Squat Machine', 'Quads (S+ #1 Overall)', 'S+', 4.9, 'Intermediate', '3–4', '6–10', '2.5 min', IMG.legs, 'Low-to-mid foot placement maximizes knee flexion.', 'If your gym has one, never skip it.'),
+          makeVar('pendulum-sq', 'Pendulum Squat', 'Pendulum Squat Machine', 'Pendulum Squat Machine', 'Quads (Arc Resistance)', 'S', 4.9, 'Intermediate', '3', '8–12', '2.5 min', IMG.legs, 'Weight swings in an arc making the bottom stretch feel natural.', 'Rare machine—pure quad magic if available.'),
+          makeVar('sissy-sq', 'Sissy Squat', 'Bodyweight / Weighted Sissy Squat', 'Sissy Squat Pad or Rack', 'Extreme Quad Stretch', 'B', 4.3, 'Advanced', '3', '10–15', '90 sec', IMG.legs, 'Push knees forward while leaning torso straight back.', 'Intense rectus femoris stretch—ease in slowly.')
+        ]
+      },
+      {
+        id: 'leg-press-family', name: 'Leg Press', bodyPart: 'Legs',
+        primaryMuscles: ['Quadriceps', 'Glutes'], secondaryMuscles: ['Adductors'],
+        sourceNote: '45° Leg Press A-Tier; Horizontal Leg Press C-Tier — Jeff Nippard / BarBend.',
+        whyRanked: 'Huge loading potential with zero spinal compression—45° sleds deliver far deeper range of motion than horizontal stack machines.',
+        howTo: ['Feet shoulder-width apart, toes turned out slightly.', 'Lower sled slowly until knees bend past 90° without lifting hips.', 'Drive up smoothly stopping just short of knee lockout.'],
+        warmup: '2 light warm-up sets ramping smoothly.',
+        mistakes: ['Pushing knees backward into hyperextension', 'Letting lower back curl off seat'],
+        variations: [
+          makeVar('lp-45', '45° Sled', '45-Degree Leg Press', '45° Leg Press Machine', 'Quads & Glutes (A-Tier)', 'A', 4.6, 'Beginner', '3–4', '8–12', '2 min', IMG.legs, 'Lower feet bias quads; higher feet bias glutes.', 'Best heavy overload machine in almost every gym.'),
+          makeVar('lp-single', 'Single-Leg 45°', 'Single-Leg 45° Leg Press', '45° Leg Press Machine', 'Unilateral Quad/Glute', 'A', 4.5, 'Intermediate', '3', '10–12/leg', '90 sec', IMG.legs, 'Great for equalizing left/right leg strength.', 'Zero hip shift when locked in properly.'),
+          makeVar('lp-horiz', 'Horizontal Stack', 'Horizontal Seated Leg Press', 'Horizontal Leg Press', 'General Leg Strength', 'C', 3.8, 'Beginner', '3', '12–15', '90 sec', IMG.legs, 'Use full slow ROM since pin stacks max out quickly.', 'Good starter option for newer lifters.')
+        ]
+      },
+      {
+        id: 'lunges-splits', name: 'Lunges & Split Squats', bodyPart: 'Legs',
+        primaryMuscles: ['Glutes', 'Quadriceps'], secondaryMuscles: ['Hamstrings', 'Core', 'Adductors'],
+        sourceNote: 'Walking Lunge S+ Tier (#1 glute pick); Bulgarian & Elevated Smith Lunge S-Tier — BarBend.',
+        whyRanked: 'Single-leg deep stretch smashes both quads and all three glute muscles while fixing side-to-side imbalances.',
+        howTo: ['Take controlled strides keeping front knee aligned over toes.', 'Lower back knee softly toward floor.', 'Drive through the entire front foot to stand.'],
+        warmup: '10 leg swings + 6 bodyweight lunges per side.',
+        mistakes: ['Crashing back knee on floor', 'Caving front knee inward'],
+        variations: [
+          makeVar('walking-lunge', 'Walking Lunge', 'Dumbbell Walking Lunge', 'Dumbbells', 'All 3 Glutes (S+ #1)', 'S+', 4.8, 'Intermediate', '3', '10–12/leg', '2 min', IMG.lunge, 'Longer strides bias glutes; shorter steps hit quads.', 'Brutal leg-day finisher.'),
+          makeVar('bulgarian-ss', 'Bulgarian Split', 'Bulgarian Split Squat', 'Dumbbells & Flat Bench', 'Glutes & Quads (S-Tier)', 'S', 4.8, 'Intermediate', '3', '8–12/leg', '2 min', IMG.lunge, 'Slight forward torso lean lights up glutes instantly.', 'The lift everyone loves to hate—worth every rep.'),
+          makeVar('smith-lunge-elev', 'Elevated Smith', 'Front-Foot Elevated Smith Lunge', 'Smith Machine + Plate', 'Maximum Glute Stretch (S)', 'S', 4.7, 'Intermediate', '3', '8–12/leg', '90 sec', IMG.lunge, 'No grip limit & extra depth off a small riser plate.', 'Pure glute hypertrophy perfection.'),
+          makeVar('reverse-lunge', 'Reverse Lunge', 'Dumbbell Reverse Lunge', 'Dumbbells', 'Knee-Friendly Glutes', 'A', 4.6, 'Beginner', '3', '10–12/leg', '90 sec', IMG.lunge, 'Stepping back feels far gentler on sensitive knees.', 'Best lunge variation for beginners.')
+        ]
+      },
+      {
+        id: 'rdl-hinge', name: 'Romanian & Stiff-Leg Deadlifts', bodyPart: 'Legs',
+        primaryMuscles: ['Hamstrings', 'Lower Glutes'], secondaryMuscles: ['Spinal Erectors', 'Lats', 'Forearms'],
+        sourceNote: 'RDL A-Tier (#1 lower glute exercise); Sumo Deadlift B-Tier glutes — Jeff Nippard / BarBend.',
+        whyRanked: 'Pure hip-hinge stretch under heavy load builds thick hamstrings and glutes with better stimulus-to-fatigue than conventional pulls.',
+        howTo: ['Hold weight against thighs with soft fixed knees.', 'Push hips straight backward keeping spine rigidly flat.', 'Stop the moment hips stop traveling back (~mid-shin) and drive hips forward.'],
+        warmup: '10 bodyweight hinges + light bar x 10.',
+        mistakes: ['Bending knees like a squat', 'Rounding lumbar spine for fake depth'],
+        variations: [
+          makeVar('bb-rdl', 'Barbell RDL', 'Barbell Romanian Deadlift', 'Barbell (Straps Helpful)', 'Hamstrings & Lower Glutes', 'A', 4.8, 'Intermediate', '3', '6–10', '2.5 min', IMG.legs, 'Slide bar gently close to thighs and shins.', 'Use straps so hamstrings fail before grip.'),
+          makeVar('db-rdl', 'Dumbbell RDL', 'Dumbbell Romanian Deadlift', 'Dumbbells', 'Hamstrings (Joint Friendly)', 'A', 4.7, 'Beginner', '3', '8–12', '2 min', IMG.lunge, 'Easy to learn and gentle on lower back.', 'Great starting hinge for everyone.'),
+          makeVar('sumo-dl', 'Sumo Deadlift', 'Sumo Barbell Deadlift', 'Barbell', 'Glutes, Adductors & Quads', 'B', 4.4, 'Advanced', '3', '5–6', '3 min', IMG.legs, 'Wide stance, toes out, upright torso, spread the floor.', 'Slightly more glute medius & quad bias than conventional.')
+        ]
+      },
+      {
+        id: 'glute-thrust', name: 'Hip Thrust & Glute Drive', bodyPart: 'Legs',
+        primaryMuscles: ['Gluteus Maximus'], secondaryMuscles: ['Hamstrings', 'Core'],
+        sourceNote: 'Nautilus Glute Drive & 1-Leg DB A-Tier; Barbell Hip Thrust B-Tier — Jeff Nippard / BarBend.',
+        whyRanked: 'Maximum glute squeeze in the shortened top position—pairs perfectly with squats and RDLs.',
+        howTo: ['Upper back anchored across bench/pad, shins vertical at top.', 'Drive hips upward into full posterior pelvic tilt and squeeze hard.', 'Avoid arching the lower back at lockout.'],
+        warmup: '12 bodyweight glute bridges with 2-sec pause.',
+        mistakes: ['Overarching lower back instead of tucking pelvis', 'Feet too close/far from hips'],
+        variations: [
+          makeVar('glute-drive', 'Machine Thrust', 'Nautilus Glute Drive Machine', 'Glute Drive Machine', 'Mid-Glutes (A-Tier)', 'A', 4.7, 'Beginner', '3', '10–12', '2 min', IMG.legs, 'Buckle belt, pause 1 sec at top contraction.', 'Fastest, most comfortable setup possible.'),
+          makeVar('bb-hip-thrust', 'Barbell Thrust', 'Barbell Hip Thrust', 'Barbell + Pad + Bench', 'Glutes Overload', 'B', 4.4, 'Intermediate', '3', '8–12', '2 min', IMG.legs, 'Use a thick bar pad for hip comfort.', 'Classic heavy glute lockout movement.'),
+          makeVar('sl-hip-thrust', 'Single-Leg DB', 'Single-Leg Dumbbell Hip Thrust', 'Dumbbell & Bench', 'Unilateral Glute Focus', 'A', 4.5, 'Intermediate', '3', '10–12/leg', '90 sec', IMG.lunge, 'Needs zero barbell setup—brutal burn.', 'Fixes hip strength imbalances fast.')
+        ]
+      },
+      {
+        id: 'leg-curl', name: 'Leg Curl (Hamstrings)', bodyPart: 'Legs',
+        primaryMuscles: ['Hamstrings'], secondaryMuscles: ['Calves (Gastrocnemius)'],
+        sourceNote: 'Seated Leg Curl S-Tier (~1.5x more growth vs lying) — Men’s Health UK / Jeff Nippard.',
+        whyRanked: 'Pre-stretches the hamstrings across the hip joint for huge isolated knee-flexion growth.',
+        howTo: ['Lock thigh pad down snug.', 'Curl heels smoothly under the machine, pause 1 sec.', 'Extend knees fully over a slow 2–3 sec negative.'],
+        warmup: '1 light set of 15 reps (warms knees right before squats!).',
+        mistakes: ['Lifting hips off seat', 'Slamming stack down'],
+        variations: [
+          makeVar('seated-lc', 'Seated Curl', 'Seated Leg Curl Machine', 'Seated Leg Curl', 'Hamstrings (S-Tier #1)', 'S', 4.9, 'Beginner', '3', '10–15', '90 sec', IMG.legs, 'Pre-stretched hip angle yields ~1.5x hypertrophy.', 'Do this FIRST on leg day to warm knees.'),
+          makeVar('lying-lc', 'Lying Curl', 'Lying Prone Leg Curl', 'Lying Leg Curl', 'Hamstrings Shortened', 'A', 4.5, 'Beginner', '3', '10–12', '90 sec', IMG.legs, 'Keep hips glued tightly down to the pad.', 'Strong contraction at the top.'),
+          makeVar('nordic-curl', 'Nordic Curl', 'Nordic Hamstring Curl', 'Anchored Ankles / Partner', 'Eccentric Hamstrings (S)', 'S', 4.6, 'Advanced', '3', '5–8', '2 min', IMG.warmup, 'Control descent as far as possible and assist gently back up.', 'Legendary athletic injury-prevention move.')
+        ]
+      },
+      {
+        id: 'leg-ext-abd', name: 'Leg Extension & Hip Abduction', bodyPart: 'Legs',
+        primaryMuscles: ['Rectus Femoris / Upper Glutes'], secondaryMuscles: ['Adductors'],
+        sourceNote: 'Leg Extension A-Tier; Machine Hip Abduction S-Tier upper glutes — Jeff Nippard / BarBend.',
+        whyRanked: 'Completes leg day by isolating the quad head missed by squats and the upper glute shelf.',
+        howTo: ['Brace firmly into handles and move strictly through the target joint.', 'Pause 1 sec at full contraction.'],
+        warmup: '1 light set of 15 reps.',
+        mistakes: ['Using swinging momentum', 'Cutting stretch short'],
+        variations: [
+          makeVar('leg-ext', 'Leg Extension', 'Seated Leg Extension', 'Leg Extension Machine', 'All 4 Quad Heads (A-Tier)', 'A', 4.6, 'Beginner', '2–3', '10–15', '90 sec', IMG.legs, 'Recline seat back slightly for deeper rectus femoris stretch.', 'Awesome spot for controlled partials after failure.'),
+          makeVar('hip-abd', 'Hip Abduction', 'Seated Machine Hip Abduction', 'Abductor Machine', 'Upper Glutes (S-Tier #1)', 'S', 4.7, 'Beginner', '2–3', '15–20', '60 sec', IMG.legs, 'Lean torso ~30° forward for better upper-glute fiber stretch.', 'Jeff Nippard’s top upper-glute isolation.'),
+          makeVar('hip-add', 'Hip Adduction', 'Seated Machine Hip Adduction', 'Adductor Machine', 'Inner Thighs (Adductors)', 'A', 4.4, 'Beginner', '2–3', '12–15', '60 sec', IMG.legs, 'Open legs fully on the negative for deep inner-thigh stretch.', 'Underrated contributor to big, thick legs.')
+        ]
+      },
+      {
+        id: 'calf-raise', name: 'Calf Raises', bodyPart: 'Legs',
+        primaryMuscles: ['Gastrocnemius', 'Soleus'], secondaryMuscles: [],
+        sourceNote: 'Frontiers in Physiology research cited by Jeff Nippard favors standing vs. seated (Men’s Health UK).',
+        whyRanked: 'Straight-knee calf training stretches the big gastrocnemius hard at the bottom for superior growth.',
+        howTo: ['Drop heels deep past the step.', 'Hold the bottom stretch for 2 FULL seconds—zero bouncing.', 'Rise high onto big toes and squeeze.'],
+        warmup: '15 slow bodyweight raises.',
+        mistakes: ['Rapid bouncing using Achilles tendon rebound'],
+        variations: [
+          makeVar('standing-calf', 'Standing Raise', 'Standing Calf Raise', 'Standing Calf / Smith', 'Gastrocnemius (S-Tier)', 'S', 4.5, 'Beginner', '4', '10–15', '60–90 sec', IMG.legs, 'Pause 2 full seconds in the deep stretched bottom.', 'Best overall calf-building choice.'),
+          makeVar('lp-toe-press', 'Leg Press Toe Press', 'Leg Press Calf Raise', '45° Leg Press', 'Straight-Knee Overload', 'S', 4.4, 'Beginner', '3–4', '12–15', '60 sec', IMG.legs, 'Keep legs almost straight (soft knee) and push through balls of feet.', 'Zero shoulder pad soreness.'),
+          makeVar('seated-calf', 'Seated Raise', 'Seated Calf Raise', 'Seated Calf Machine', 'Soleus Focus', 'B', 3.9, 'Beginner', '3', '12–15', '60 sec', IMG.legs, 'Bent knee targets the deeper soleus muscle.', 'Nice occasional complement to standing raises.')
+        ]
+      },
+
+      // ==================== SHOULDERS (5 Families, 14 Variations) ====================
+      {
+        id: 'lateral-raise', name: 'Lateral Raise', bodyPart: 'Shoulders',
+        primaryMuscles: ['Side Deltoid (Lateral)'], secondaryMuscles: ['Upper Traps'],
+        sourceNote: 'Cable Lateral Raise S+ Tier (#1 side delt); Behind-the-Back S-Tier; Lean-In DB A-Tier — Jeff Nippard / TML.',
+        whyRanked: 'Side delts give that unmistakable broad-shouldered V-taper. Cables load the stretched bottom where dumbbells fall flat.',
+        howTo: ['Sweep arm out and slightly forward (30° scapular plane) to shoulder height.', 'Lead with the elbow/wrist neutrally—no shrugging traps.', 'Lower smoothly across the front of torso for full stretch.'],
+        warmup: '1 light set of 15 reps per arm.',
+        mistakes: ['Shrugging ears up', 'Swinging hips to throw heavy dumbbells'],
+        variations: [
+          makeVar('cable-lat', 'Cable (Side)', 'Cable Lateral Raise', 'Low Cable (Wrist/Handle)', 'Side Delt (S+ #1)', 'S+', 4.9, 'Beginner', '3–4', '12–15/arm', '60–90 sec', IMG.shoulders, 'Pulley near mid-thigh keeps bottom tension sky-high.', 'Best overall side-delt builder on the floor.'),
+          makeVar('btb-cuffed', 'Cuffed Behind-Back', 'Behind-the-Back Cuffed Cable Raise', 'Cable + Wrist Cuff', 'Side Delt (S-Tier)', 'S', 4.8, 'Intermediate', '3', '12–15/arm', '60 sec', IMG.shoulders, 'Strap cuff to wrist to eliminate forearm grip fatigue.', 'Peak constant tension curve.'),
+          makeVar('lean-db-lat', 'Lean-In Dumbbell', 'Lean-In Dumbbell Lateral Raise', 'Dumbbell + Rack Upright', 'Side Delt (A-Tier)', 'A', 4.6, 'Intermediate', '3', '12–15/arm', '60 sec', IMG.shoulders, 'Hold rack upright and lean ~20° away to shift tension curve.', 'Top dumbbell alternative when cables are full.'),
+          makeVar('standing-db-lat', 'Standing DB', 'Standing Dumbbell Lateral Raise', 'Pair of Dumbbells', 'Side Delt Classic', 'B', 4.3, 'Beginner', '3', '12–20', '60 sec', IMG.shoulders, 'Keep slight bend in elbows and zero hip swing.', 'Reliable home-gym staple.')
+        ]
+      },
+      {
+        id: 'overhead-press', name: 'Overhead Shoulder Press', bodyPart: 'Shoulders',
+        primaryMuscles: ['Anterior Deltoid (Front)'], secondaryMuscles: ['Side Delts', 'Triceps', 'Upper Chest'],
+        sourceNote: 'Machine Shoulder Press A-Tier (#1 anterior delt pick) — Jeff Nippard.',
+        whyRanked: 'Fundamental vertical press that loads front delts, triceps, and upper chest safely.',
+        howTo: ['Brace core tightly without arching lower back.', 'Press arms overhead along a comfortable scapular angle.', 'Lower smoothly to ear/chin level.'],
+        warmup: '2 light warm-up sets + gentle shoulder circles.',
+        mistakes: ['Excessive lumbar arch', 'Flaring elbows straight behind ears'],
+        variations: [
+          makeVar('machine-ohp', 'Machine Press', 'Machine Overhead Shoulder Press', 'Shoulder Press Machine', 'Front Delts (A-Tier #1)', 'A', 4.7, 'Beginner', '3', '8–12', '2 min', IMG.ohp, 'Fixed stability lets you overload cleanly close to failure.', 'Best hypertrophy vertical press.'),
+          makeVar('seated-db-ohp', 'Seated Dumbbell', 'Seated Dumbbell Shoulder Press', 'Dumbbells & High Bench', 'Front & Side Delts', 'A', 4.6, 'Intermediate', '3', '8–12', '2 min', IMG.ohp, 'Set bench 1 notch below 90° for smoother shoulder comfort.', 'Balanced left-to-right shoulder strength.'),
+          makeVar('bb-ohp', 'Standing Barbell', 'Standing Barbell Overhead Press', 'Barbell', 'Front Delts & Core Strength', 'B', 4.4, 'Intermediate', '3–4', '5–8', '2.5 min', IMG.ohp, 'Squeeze glutes and quads tightly as you drive overhead.', 'Classic full-body strength test.')
+        ]
+      },
+      {
+        id: 'rear-delt-flye', name: 'Rear Delt Flye', bodyPart: 'Shoulders',
+        primaryMuscles: ['Posterior Deltoid (Rear)'], secondaryMuscles: ['Mid-Traps', 'Rhomboids'],
+        sourceNote: 'Reverse Cable Crossover & Reverse Pec Deck S-Tier (#1 rear delt picks) — Jeff Nippard.',
+        whyRanked: 'Completes 3D rounded shoulders and counterbalances desk posture & heavy bench pressing.',
+        howTo: ['Keep arms long with soft elbow bend.', 'Sweep wide apart thinking "push walls away."', 'Avoid pinching shoulder blades together early.'],
+        warmup: '10 light band pull-aparts.',
+        mistakes: ['Letting traps hijack the movement', 'Ego-lifting heavy weight'],
+        variations: [
+          makeVar('rev-cable', 'Reverse Cable', 'Reverse Cable Crossover', 'Dual Cables (No Handle)', 'Rear Delts (S-Tier #1)', 'S', 4.9, 'Intermediate', '3', '12–15', '60 sec', IMG.shoulders, 'Cross cables at chest height and pull out diagonally.', 'Best biomechanical match for rear delt fibers.'),
+          makeVar('rev-pec-deck', 'Reverse Pec Deck', 'Reverse Pec Deck Flye', 'Pec Deck Machine', 'Rear Delts (S-Tier)', 'S', 4.8, 'Beginner', '3–4', '12–15', '60–90 sec', IMG.shoulders, 'Try sideways single-arm stance for extra stretch.', 'Super easy setup & intense pump.'),
+          makeVar('bent-db-rear', 'Bent-Over DB', 'Bent-Over Dumbbell Rear Raise', 'Dumbbells', 'Rear Delts (85% EMG)', 'A', 4.5, 'Beginner', '3', '12–15', '60 sec', IMG.row, 'Hinge flat, sweep dumbbells outward softly.', 'Top free-weight rear-delt move.')
+        ]
+      },
+      {
+        id: 'cable-y-raise', name: 'Cable Y-Raise & Upright Row', bodyPart: 'Shoulders',
+        primaryMuscles: ['Side Deltoid', 'Lower/Mid Traps'], secondaryMuscles: ['Rear Delts'],
+        sourceNote: 'Cable Y-Raise S-Tier — Jeff Nippard YouTube Shoulder Tier List.',
+        whyRanked: 'Elevates arms in a Y-shape hitting side delts and scapular upward rotators simultaneously.',
+        howTo: ['Use light loads with crisp smooth arcs.', 'Stop immediately if you feel any shoulder pinching.'],
+        warmup: '1 light set of 12.',
+        mistakes: ['Using heavy barbell narrow-grip upright rows that irritate shoulders'],
+        variations: [
+          makeVar('y-raise', 'Cable Y-Raise', 'Cable Y-Raise', 'Low Dual Cable', 'Side Delts & Traps (S-Tier)', 'S', 4.7, 'Intermediate', '3', '12–15', '60 sec', IMG.shoulders, 'Cross cables and sweep up and out forming a tall Y.', 'Unique S-tier aesthetic delt builder.'),
+          makeVar('rope-upright', 'Rope Upright Row', 'Wide Rope Cable Upright Row', 'Low Cable + Rope', 'Side Delts & Upper Traps', 'A', 4.4, 'Beginner', '3', '10–12', '60 sec', IMG.shoulders, 'Lead with elbows stopping just below shoulder height.', 'Way gentler on shoulders than narrow barbell.')
+        ]
+      },
+      {
+        id: 'shrugs', name: 'Traps & Shrugs', bodyPart: 'Shoulders',
+        primaryMuscles: ['Upper Trapezius'], secondaryMuscles: ['Forearms (Grip)'],
+        sourceNote: 'Jeff Nippard’s Muscle Ladder top upper-trap picks.',
+        whyRanked: 'Simple vertical elevation builds yoke thickness without complicated mechanics.',
+        howTo: ['Shrug straight up (and slightly back) toward ears.', 'Hold peak squeeze 1 full second, lower slowly.'],
+        warmup: '1 light set of 15.',
+        mistakes: ['Rolling shoulders in big circles (wastes tension)'],
+        variations: [
+          makeVar('trap-bar-shrug', 'Trap-Bar', 'Trap-Bar Shrug', 'Hex / Trap Bar', 'Upper Traps Overload', 'S', 4.6, 'Beginner', '3', '10–15', '90 sec', IMG.legs, 'Neutral side grip stacks weight smoothly around your body.', 'Most comfortable heavy shrug.'),
+          makeVar('wide-bb-shrug', 'Wide Barbell', 'Wide-Grip Barbell Shrug', 'Barbell', 'Upper & Mid Traps', 'A', 4.5, 'Beginner', '3', '10–15', '90 sec', IMG.row, 'Slightly wider grip angles fibers naturally with traps.', 'Use straps so traps fail before hands.')
+        ]
+      },
+
+      // ==================== BICEPS (4 Families, 11 Variations) ====================
+      {
+        id: 'cable-bicep-curl', name: 'Cable Bicep Curls', bodyPart: 'Biceps',
+        primaryMuscles: ['Biceps Brachii (Long Head)'], secondaryMuscles: ['Brachialis', 'Forearms'],
+        sourceNote: 'Bayesian Cable Curl S+ Tier (#1 biceps exercise) — Jeff Nippard / TML.',
+        whyRanked: 'Constant cable resistance loads the biceps even in the stretched bottom position where free weights lose tension.',
+        howTo: ['Keep upper arm pinned still.', 'Curl smoothly to full peak squeeze and lower over 2 sec.'],
+        warmup: '1 light set of 12 slow reps.',
+        mistakes: ['Swinging elbow wildly forward', 'Jerking torso'],
+        variations: [
+          makeVar('bayesian-curl', 'Bayesian Behind-Back', 'Bayesian Cable Curl', 'Low Cable (D-Handle)', 'Long Head Stretch (S+ #1)', 'S+', 4.9, 'Intermediate', '3', '10–15/arm', '60–90 sec', IMG.biceps, 'Face away, step forward so arm trails behind torso.', 'Jeff Nippard’s overall #1 bicep builder.'),
+          makeVar('cable-bar-curl', 'Straight-Bar Cable', 'Seated / Standing Cable Bar Curl', 'Low Cable + EZ/Straight Bar', 'Overall Biceps Constant Tension', 'A', 4.6, 'Beginner', '3', '10–12', '90 sec', IMG.biceps, 'Constant resistance right through top and bottom.', 'Massive pump finisher.'),
+          makeVar('cable-hammer', 'Rope Hammer', 'Cable Rope Hammer Curl', 'Low Cable + Rope', 'Brachialis & Forearms', 'A', 4.5, 'Beginner', '3', '10–15', '60 sec', IMG.biceps, 'Neutral thumbs-up grip builds thick outer arm.', 'Adds forearm thickness alongside biceps.')
+        ]
+      },
+      {
+        id: 'preacher-curl-fam', name: 'Preacher Curl', bodyPart: 'Biceps',
+        primaryMuscles: ['Biceps Brachii (Peak & Short Head)'], secondaryMuscles: ['Brachialis'],
+        sourceNote: '45° DB, Machine & Hammer Preacher ALL S-Tier — Jeff Nippard YouTube Biceps Tier List.',
+        whyRanked: 'Locks upper arms on a pad so momentum is impossible and bottom-half tension skyrockets.',
+        howTo: ['Tuck armpits tightly over top edge of pad.', 'Control the descent smoothly—never drop fast into bottom extension.'],
+        warmup: '1 light set of 12 to warm elbow tendons.',
+        mistakes: ['Bouncing heavy weights at bottom lockout (strain risk)'],
+        variations: [
+          makeVar('machine-preacher', 'Machine Preacher', 'Machine Preacher Curl', 'Preacher Curl Machine', 'Short Head & Peak (S-Tier)', 'S', 4.8, 'Beginner', '3', '10–12', '90 sec', IMG.biceps, 'Silky-smooth resistance across entire ROM.', 'Zero cheating—incredible bicep growth.'),
+          makeVar('db-preacher-45', '45° Dumbbell', '45° Single-Arm DB Preacher Curl', 'Dumbbell + Bench', 'Peak Isolation (S-Tier)', 'S', 4.8, 'Beginner', '3', '10–12/arm', '60 sec', IMG.biceps, 'Use an incline bench set at 45° if no preacher pad.', 'Top EMG isolation variation (Fitness.ee).'),
+          makeVar('hammer-preacher', 'Hammer Preacher', 'Hammer-Grip Preacher Curl', 'Dumbbell + Preacher Pad', 'Brachialis Thickening (S)', 'S', 4.7, 'Beginner', '3', '10–12/arm', '60 sec', IMG.biceps, 'Neutral thumb-up grip pushes biceps higher.', 'Adds visible arm thickness.')
+        ]
+      },
+      {
+        id: 'free-weight-curls', name: 'Barbell & Dumbbell Curls', bodyPart: 'Biceps',
+        primaryMuscles: ['Biceps Brachii'], secondaryMuscles: ['Brachialis', 'Forearms'],
+        sourceNote: 'Incline DB Curl praised in EMG studies (Fitness.ee); classic overload lifts.',
+        whyRanked: 'Simple, reliable progressive overload with zero cable line wait.',
+        howTo: ['Pin elbows near ribs, curl smoothly without leaning back.', 'Control the negative every single rep.'],
+        warmup: '1 light set of 12.',
+        mistakes: ['Swinging hips backward to heave bar up'],
+        variations: [
+          makeVar('incline-db-curl', 'Incline DB Curl', 'Seated Incline Dumbbell Curl', 'Dumbbells + 45° Bench', 'Long Head Deep Stretch', 'A', 4.7, 'Intermediate', '3', '10–12', '90 sec', IMG.biceps, 'Arms hang back behind torso for huge stretch.', 'Awesome free-weight sibling to Bayesian curls.'),
+          makeVar('ez-bar-curl', 'EZ-Bar Curl', 'Standing EZ-Bar Curl', 'EZ-Curl Bar', 'Overall Biceps Mass', 'A', 4.5, 'Beginner', '3', '8–12', '90 sec', IMG.biceps, 'Angled grip spares wrists while letting you load heavy.', 'Classic gym staple.'),
+          makeVar('db-hammer-curl', 'DB Hammer Curl', 'Alternating Dumbbell Hammer Curl', 'Dumbbells', 'Brachialis & Forearms', 'A', 4.5, 'Beginner', '3', '10–12/arm', '60 sec', IMG.biceps, 'Thicker outer arm & elbow joint durability.', 'Easy to superset right after straight curls.')
+        ]
+      },
+      {
+        id: 'isolation-curls', name: 'Concentration & Spider Curl', bodyPart: 'Biceps',
+        primaryMuscles: ['Biceps Brachii'], secondaryMuscles: ['Brachialis'],
+        sourceNote: 'Concentration Curl ranked #1 overall in ACE Fitness EMG study for biceps brachii activation.',
+        whyRanked: 'Bracing arm against inner thigh or incline bench strips away front-delt assistance completely.',
+        howTo: ['Lock elbow steady and squeeze pinky-side up tightly at the top.'],
+        warmup: 'No extra warmup needed if done late in workout.',
+        mistakes: ['Lifting elbow off thigh'],
+        variations: [
+          makeVar('concentration-curl', 'Concentration', 'Seated Concentration Curl', 'Dumbbell & Bench', 'Peak Biceps (ACE #1 EMG)', 'A', 4.6, 'Beginner', '3', '10–12/arm', '60 sec', IMG.biceps, 'ACE study #1 highest biceps brachii activation.', 'Pure isolation with just one dumbbell.'),
+          makeVar('spider-curl', 'Spider Curl', 'Chest-Supported Spider Curl', 'EZ-Bar/DB + Incline Bench', 'Peak Shortened Squeeze', 'A', 4.5, 'Intermediate', '3', '10–12', '60 sec', IMG.biceps, 'Lie face-down on 45° bench letting arms hang straight.', 'Impossible to cheat with lower back.')
+        ]
+      },
+
+      // ==================== TRICEPS (4 Families, 12 Variations) ====================
+      {
+        id: 'overhead-triceps', name: 'Overhead Triceps Extension', bodyPart: 'Triceps',
+        primaryMuscles: ['Triceps Long Head'], secondaryMuscles: ['Lateral & Medial Heads'],
+        sourceNote: 'Overhead Cable Bar S+ Tier (~40% more growth vs. pushdowns); Rope/Katana/1-Arm DB A-Tier — Jeff Nippard.',
+        whyRanked: 'Arms overhead puts the biggest head of the triceps into its maximum stretched position for dramatically higher hypertrophy.',
+        howTo: ['Point elbows upward and keep them tucked close.', 'Allow a deep stretch behind your head, then extend straight cleanly.'],
+        warmup: '1 light set of 15 slow reps for elbow warmth.',
+        mistakes: ['Flaring elbows wide', 'Overarching lower back'],
+        variations: [
+          makeVar('oh-cable-bar', 'Cable Straight Bar', 'Overhead Cable Triceps Ext. (Bar)', 'Cable + Straight Bar', 'Long Head (S+ #1)', 'S+', 4.9, 'Beginner', '3', '10–15', '90 sec', IMG.triceps, 'Bar adds max stability and progressive overload.', 'Jeff Nippard’s overall #1 triceps pick.'),
+          makeVar('oh-cable-rope', 'Cable Rope', 'Overhead Cable Triceps Ext. (Rope)', 'Cable + Rope', 'Long Head (Wrist Friendly)', 'A', 4.8, 'Beginner', '3', '10–15', '90 sec', IMG.triceps, 'Comfy neutral wrist feel through the full arc.', 'Top alternative if straight bar bothers wrists.'),
+          makeVar('katana-ext', 'Katana Dual Cable', 'Katana Cable Triceps Extension', 'Dual High Cables', 'Long Head Peak Angle', 'A', 4.7, 'Intermediate', '3', '10–12', '90 sec', IMG.triceps, 'Cross dual cables behind head for ideal arm path.', 'Silky smooth on elbows with deep stretch.'),
+          makeVar('1arm-db-oh', '1-Arm Dumbbell', '1-Arm DB Overhead Extension', 'Single Dumbbell', 'Unilateral Long Head', 'A', 4.6, 'Beginner', '3', '10–12/arm', '60 sec', IMG.triceps, 'Find your natural ergonomic elbow angle.', 'Best free-weight overhead option.')
+        ]
+      },
+      {
+        id: 'skull-crusher', name: 'Skull Crusher', bodyPart: 'Triceps',
+        primaryMuscles: ['Triceps Long & Lateral Heads'], secondaryMuscles: ['Anconeus'],
+        sourceNote: 'Barbell/EZ Skull Crusher S-Tier; DB Skull Crusher A-Tier — Jeff Nippard / BarBend.',
+        whyRanked: 'Angling arms slightly behind your eyes keeps tension locked on triceps even at lockout and stretches the long head.',
+        howTo: ['Lie flat with arms tilted slightly back.', 'Bend only at elbows lowering smoothly just behind the crown of your head.', 'Extend cleanly back to start.'],
+        warmup: '2 light sets of 12 reps—elbows love gradual prep.',
+        mistakes: ['Lowering straight to forehead', 'Flaring elbows out'],
+        variations: [
+          makeVar('ez-skull', 'EZ-Bar Flat', 'EZ-Bar Skull Crusher', 'EZ-Curl Bar & Bench', 'Long & Lateral Head (S)', 'S', 4.8, 'Intermediate', '3', '8–12', '90 sec', IMG.triceps, 'EZ-bar saves wrists while handling heavy loads.', 'Top heavy triceps mass builder.'),
+          makeVar('db-skull', 'Dumbbell', 'Dumbbell Skull Crusher', 'Pair of Dumbbells', 'Joint-Friendly Stretch', 'A', 4.6, 'Beginner', '3', '10–12', '90 sec', IMG.triceps, 'Neutral grip lowers beside ears comfortably.', 'Great when EZ-bars irritate elbows.'),
+          makeVar('decline-skull', 'Decline EZ-Bar', 'Decline EZ-Bar Skull Crusher', 'EZ-Bar + Decline Bench', 'Constant Tension (EMG Top)', 'S', 4.7, 'Intermediate', '3', '10–12', '90 sec', IMG.triceps, 'Decline angle holds relentless tension across whole rep.', 'Top pick in triceps EMG studies (Fitness.ee).')
+        ]
+      },
+      {
+        id: 'cable-pressdown', name: 'Cable Triceps Pressdown', bodyPart: 'Triceps',
+        primaryMuscles: ['Lateral & Medial Heads'], secondaryMuscles: ['Long Head'],
+        sourceNote: 'Bar Pressdown A-Tier; Rope B-Tier; Reverse-Grip C-Tier — Jeff Nippard / BarBend.',
+        whyRanked: 'Ultra-stable triceps staple with zero joint stress and smooth incremental loading.',
+        howTo: ['Pin elbows tightly beside ribs.', 'Drive straight down until arms lock smoothly.', 'Return just past 90° without moving shoulders.'],
+        warmup: '1 light set of 15 reps.',
+        mistakes: ['Leaning bodyweight over bar', 'Swinging elbows forward'],
+        variations: [
+          makeVar('bar-pressdown', 'Straight / V-Bar', 'Cable Triceps Pressdown (Bar)', 'High Cable + Bar', 'Lateral/Medial Overload (A)', 'A', 4.7, 'Beginner', '3', '10–15', '90 sec', IMG.triceps, 'Bar is more stable than rope for heavy loading.', 'Pair with overhead extensions every Push day.'),
+          makeVar('rope-pressdown', 'Rope', 'Cable Rope Triceps Pressdown', 'High Cable + Rope', 'Peak Lockout Flare', 'B', 4.4, 'Beginner', '3', '12–15', '60 sec', IMG.triceps, 'Flare rope ends apart at bottom for extra ROM.', 'Awesome high-rep pump finisher.')
+        ]
+      },
+      {
+        id: 'tricep-finishers', name: 'Kickback, JM Press & Dips', bodyPart: 'Triceps',
+        primaryMuscles: ['Triceps Brachii (All Heads)'], secondaryMuscles: ['Chest', 'Anterior Delts'],
+        sourceNote: 'Cable Kickback, Close-Grip Bench & Smith JM Press A-Tier; Bench Dips C-Tier — BarBend.',
+        whyRanked: 'Targeted variations that load the triceps with arms behind torso or heavy pressing carry-over.',
+        howTo: ['Control elbow angle tightly without momentum.'],
+        warmup: '1 light set of 12 reps.',
+        mistakes: ['Using dumbbells for kickbacks (zero tension at bottom!)'],
+        variations: [
+          makeVar('cable-kickback', 'Cable Kickback', 'Cable Triceps Kickback', 'Low/Mid Cable (No Attach)', 'Long Head Shortened (A)', 'A', 4.5, 'Intermediate', '2–3', '12–15/arm', '60 sec', IMG.triceps, 'Way better than DB kickbacks thanks to constant tension.', 'Razor-sharp horseshoe contraction.'),
+          makeVar('close-grip-bench', 'Close-Grip Bench', 'Close-Grip Barbell Bench Press', 'Barbell & Flat Bench', 'Heavy Triceps Strength (A)', 'A', 4.6, 'Intermediate', '3', '6–10', '2 min', IMG.chest, 'Grip shoulder-width (not wrists touching!).', 'Massive strength carryover to bench press.'),
+          makeVar('smith-jm', 'Smith JM Press', 'Smith Machine JM Press', 'Smith Machine & Bench', 'Hybrid Press/Extension (A)', 'A', 4.4, 'Advanced', '3', '8–10', '2 min', IMG.triceps, 'Lower bar smoothly toward chin/neck line.', 'Fixed path protects elbows nicely.')
+        ]
+      },
+
+      // ==================== CORE & ABS (4 Families, 11 Variations) ====================
+      {
+        id: 'weighted-crunch', name: 'Weighted Crunches', bodyPart: 'Core & Abs',
+        primaryMuscles: ['Rectus Abdominis'], secondaryMuscles: ['Obliques'],
+        sourceNote: 'Cable Crunch & Weight-Plate Crunch are Jeff Nippard’s top ab builders in The Muscle Ladder.',
+        whyRanked: 'Treats abs like any other muscle—progressive spinal flexion builds thick, visible bricks.',
+        howTo: ['Exhale all air as you curl ribs smoothly down toward hips.', 'Keep hips frozen in place—avoid sitting back.'],
+        warmup: '1 light set of 15 reps.',
+        mistakes: ['Hinging with a flat back (only works hip flexors)'],
+        variations: [
+          makeVar('cable-rope-crunch', 'Cable Rope', 'Kneeling Cable Rope Crunch', 'High Cable + Rope', 'Weighted Abs (S-Tier)', 'S', 4.8, 'Beginner', '3', '12–15', '60–90 sec', IMG.core, 'Easy to add 2.5 kg whenever you hit 15 crisp reps.', '#1 overall exercise for thicker abs.'),
+          makeVar('plate-crunch', 'Weight-Plate', 'Decline Weight-Plate Crunch', 'Weight Plate + Decline', 'Upper & Mid Abs', 'A', 4.6, 'Intermediate', '3', '12–15', '60 sec', IMG.core, 'Hold plate cleanly against chest or behind head.', 'Great cable-free overload.'),
+          makeVar('ball-crunch', 'Stability Ball', 'Exercise-Ball Crunch', 'Stability Ball', 'Deep Extended ROM', 'A', 4.4, 'Beginner', '3', '15–20', '60 sec', IMG.core, 'Ball lets spine arch gently for deeper ab stretch.', 'High EMG recruitment (Fitness.ee).')
+        ]
+      },
+      {
+        id: 'leg-raises', name: 'Hanging Leg Raises', bodyPart: 'Core & Abs',
+        primaryMuscles: ['Lower Rectus Abdominis'], secondaryMuscles: ['Hip Flexors', 'Obliques', 'Grip'],
+        sourceNote: 'Top-tier lower-ab EMG exercise (Fitness.ee).',
+        whyRanked: 'Forces posterior pelvic tilt under gravity for dense lower-ab development.',
+        howTo: ['Stop swinging, raise legs/knees, curl pelvis toward chest.', 'Lower slowly over 2 sec.'],
+        warmup: '10 slow hollow holds on mat.',
+        mistakes: ['Stopping at 90° without curling pelvis'],
+        variations: [
+          makeVar('hanging-leg', 'Straight-Leg', 'Hanging Straight-Leg Raise', 'Pull-Up Bar', 'Lower Abs Advanced', 'A', 4.7, 'Intermediate', '3', '10–15', '90 sec', IMG.core, 'Use wrist straps if forearms fail before abs.', 'Elite lower-ab crusher.'),
+          makeVar('captains-chair', 'Captain’s Chair', 'Captain’s Chair Knee/Leg Raise', 'Captain’s Chair', 'Lower Abs (No Grip Limit)', 'A', 4.6, 'Beginner', '3', '12–15', '60 sec', IMG.core, 'Back pad kills swinging so abs take 100% burn.', 'Best beginner lower-ab move.')
+        ]
+      },
+      {
+        id: 'obliques-rot', name: 'Obliques & Rotation', bodyPart: 'Core & Abs',
+        primaryMuscles: ['Obliques', 'Rectus Abdominis'], secondaryMuscles: ['Transverse Abdominis'],
+        sourceNote: 'Bicycle Crunch ranked top overall ab EMG exercise (Fitness.ee).',
+        whyRanked: 'Trains rotational core stability and side-ab definition.',
+        howTo: ['Move slow and deliberately—never yank on your neck.'],
+        warmup: 'Light torso twists.',
+        mistakes: ['Pedaling fast on pure momentum'],
+        variations: [
+          makeVar('bicycle-crunch', 'Bicycle Crunch', 'Controlled Bicycle Crunch', 'Bodyweight / Mat', 'Full Core + Obliques', 'A', 4.5, 'Beginner', '3', '16–20', '60 sec', IMG.core, 'Pause 1 sec at each opposite shoulder-to-knee touch.', 'Slow down by half for twice the burn.'),
+          makeVar('woodchopper', 'Cable Woodchopper', 'Cable Diagonal Woodchopper', 'Cable Pulley', 'Athletic Rotational Power', 'A', 4.5, 'Intermediate', '3', '12/side', '60 sec', IMG.shoulders, 'Pivot back foot slightly and drive arms across diagonally.', 'Great athletic carryover.'),
+          makeVar('side-plank', 'Side Plank', 'Side Plank Hold', 'Bodyweight / Mat', 'Lateral Stability', 'B', 4.2, 'Beginner', '3', '30–45s/side', '45 sec', IMG.warmup, 'Keep straight line from head to heels.', 'Spine-friendly oblique endurance.')
+        ]
+      },
+      {
+        id: 'anti-ext-core', name: 'Planks & Ab Wheel', bodyPart: 'Core & Abs',
+        primaryMuscles: ['Transverse Abdominis', 'Rectus Abdominis'], secondaryMuscles: ['Shoulders', 'Lats'],
+        sourceNote: 'Recommended core stability fundamentals (ACE / strength coaching).',
+        whyRanked: 'Teaches your spine to stay rock-solid under heavy squats, deadlifts, and overhead presses.',
+        howTo: ['Squeeze glutes, tuck ribs down, breathe smoothly behind a braced core.'],
+        warmup: 'Ideal as finisher or core activation.',
+        mistakes: ['Letting lower back sag toward the floor'],
+        variations: [
+          makeVar('ab-wheel', 'Ab Wheel Rollout', 'Kneeling Ab Wheel Rollout', 'Ab Wheel / Barbell', 'Extreme Anti-Extension (S)', 'S', 4.8, 'Intermediate', '3', '8–12', '90 sec', IMG.core, 'Only roll as far as lower back stays neutral.', 'Unbelievable core strength builder.'),
+          makeVar('forearm-plank', 'Forearm Plank', 'RKC Hard-Style Plank', 'Bodyweight / Mat', 'Total Core Bracing', 'B', 4.1, 'Beginner', '3', '30–60s', '45 sec', IMG.warmup, 'Actively pull elbows toward toes for 3x harder tension.', 'Way more effective than mindless 3-min holds.'),
+          makeVar('dead-bug', 'Dead Bug', 'Dead Bug Core Drill', 'Bodyweight / Mat', 'Deep Core Control', 'A', 4.3, 'Beginner', '3', '8–10/side', '45 sec', IMG.warmup, 'Keep lower back glued flat against the floor.', 'Awesome warm-up before heavy squats.')
+        ]
+      },
+
+      // ==================== FOREARMS (2 Families, 4 Variations) ====================
+      {
+        id: 'wrist-curls', name: 'Wrist Curls & Grip', bodyPart: 'Forearms',
+        primaryMuscles: ['Forearm Flexors & Extensors'], secondaryMuscles: ['Grip Strength'],
+        sourceNote: 'Jeff Nippard’s Muscle Ladder top forearm selections.',
+        whyRanked: 'Directly trains wrist flexion/extension and crushing grip for bigger forearms and stronger pulls.',
+        howTo: ['Rest forearms across thighs or bench; move smoothly through full wrist range.'],
+        warmup: 'Light wrist circles.',
+        mistakes: ['Jerking heavy weight with elbows'],
+        variations: [
+          makeVar('db-wrist-curl', 'Wrist Curl', 'Dumbbell Wrist Curl', 'Dumbbells & Bench', 'Forearm Flexors (Underside)', 'S', 4.5, 'Beginner', '3', '15–20', '45 sec', IMG.biceps, 'Let DB roll slightly to fingertips for extra stretch.', 'Fastest way to build thick forearms.'),
+          makeVar('rev-wrist-curl', 'Reverse Curl', 'Reverse Wrist / EZ Curl', 'Dumbbells / EZ-Bar', 'Brachioradialis & Extensors', 'A', 4.4, 'Beginner', '3', '12–15', '60 sec', IMG.biceps, 'Overhand grip hammers top of forearms.', 'Balances elbow tendon strength.'),
+          makeVar('farmers-carry', 'Farmer’s Carry', 'Heavy Dumbbell Farmer’s Carry', 'Heavy Dumbbells', 'Crushing Grip & Traps', 'A', 4.6, 'Beginner', '3', '30–40m', '90 sec', IMG.lunge, 'Walk tall with shoulders packed down and steady pace.', 'Real-world grip & core conditioning.')
+        ]
+      },
+
+      // ==================== WARM-UP & MOBILITY (5 Families, 11 Variations) ====================
+      {
+        id: 'worlds-greatest', name: "World's Greatest Stretch", bodyPart: 'Warm-Up',
+        primaryMuscles: ['Hips', 'Thoracic Spine', 'Hamstrings'], secondaryMuscles: ['Shoulders', 'Glutes', 'Core'],
+        sourceNote: 'Top recommended pre-workout dynamic mobility sequence (Nike & FitCraft).',
+        whyRanked: 'Wakes up hip flexors, hamstrings, ankles, and upper-back rotation in one fluid move.',
+        howTo: ['Step right foot outside right hand from plank.', 'Drop elbow toward inner ankle, then rotate chest and reach hand to ceiling.', 'Switch sides smoothly.'],
+        warmup: 'Start after 60 sec easy walk or march.',
+        mistakes: ['Holding breath during rotation', 'Rushing fast'],
+        variations: [
+          makeVar('wgs-std', 'Full Dynamic', "World's Greatest Stretch", 'Bodyweight / Mat', 'Full-Body Mobility (S+)', 'S+', 4.9, 'Beginner', '1–2', '5/side', 'None', IMG.warmup, 'Exhale deeply as you reach hand to sky.', 'My #1 mandatory warm-up before every lift.'),
+          makeVar('book-openers', 'Book Openers', 'Side-Lying Book Openers', 'Bodyweight / Mat', 'Thoracic & Shoulder Prep', 'A', 4.6, 'Beginner', '1', '10/side', 'None', IMG.warmup, 'Keep knees glued down as top arm opens across body.', 'Pure upper-body magic for desk workers.')
+        ]
+      },
+      {
+        id: 'squat-to-stand', name: 'Squat-to-Stand & Ankle Prep', bodyPart: 'Warm-Up',
+        primaryMuscles: ['Hips', 'Hamstrings', 'Ankles'], secondaryMuscles: ['Upper Back', 'Quads'],
+        sourceNote: 'Core leg-day dynamic warm-up (Nike & FitCraft).',
+        whyRanked: 'Unlocks deep squat depth immediately without reducing strength like long static stretching.',
+        howTo: ['Grab toes/shins, drop hips into deep squat with tall chest, lift arms, stand back smoothly.'],
+        warmup: 'Perform right before squatting.',
+        mistakes: ['Forcing depth through knee pain'],
+        variations: [
+          makeVar('sts-std', 'Squat-to-Stand', 'Dynamic Squat-to-Stand', 'Bodyweight', 'Hips & Hamstrings (S)', 'S', 4.8, 'Beginner', '1', '10 reps', 'None', IMG.warmup, 'Hold bottom squat 1 sec lifting chest tall.', 'Makes your first working squat feel buttery smooth.'),
+          makeVar('ankle-rocks', 'Ankle Rocks', 'Half-Kneeling Ankle Rocks', 'Bodyweight', 'Ankle Dorsiflexion', 'A', 4.5, 'Beginner', '1', '10/side', 'None', IMG.lunge, 'Keep heel glued down while gently driving knee over toes.', 'Game-changer if your heels lift during squats.')
+        ]
+      },
+      {
+        id: 'inchworms-walkouts', name: 'Inchworms & Bear Crawls', bodyPart: 'Warm-Up',
+        primaryMuscles: ['Shoulders', 'Core', 'Hamstrings'], secondaryMuscles: ['Chest', 'Calves'],
+        sourceNote: 'Nike, FOI & FitCraft pre-lift activation drills.',
+        whyRanked: 'Quickly raises core body temperature and fires up shoulder stability before pressing.',
+        howTo: ['Fold forward, walk hands out to rigid high plank, pause, walk back cleanly.'],
+        warmup: 'Ideal for cold early morning sessions.',
+        mistakes: ['Letting hips sag in plank'],
+        variations: [
+          makeVar('inchworm', 'Inchworm', 'Standing Inchworm Walkout', 'Bodyweight / Mat', 'Shoulders, Core & Hams', 'A', 4.7, 'Beginner', '1', '5–8 reps', 'None', IMG.warmup, 'Add 1 slow push-up at bottom on Push day.', 'Fast full-body heat generator.'),
+          makeVar('bear-crawl', 'Bear Crawl', 'Hovering Bear Crawl', 'Bodyweight', 'Core & Shoulder Stability', 'A', 4.4, 'Beginner', '1', '20–30 ft', 'None', IMG.warmup, 'Keep knees hovering 1 inch above floor with flat back.', 'Wakes up stabilizers fast.')
+        ]
+      },
+      {
+        id: 'glute-bridges-wu', name: 'Glute Bridges & Lateral Lunges', bodyPart: 'Warm-Up',
+        primaryMuscles: ['Glutes', 'Groin', 'Hips'], secondaryMuscles: ['Hamstrings'],
+        sourceNote: 'Recommended in Nike & FitCraft lower-body warm-ups.',
+        whyRanked: 'No-impact activation that switches hips ON before heavy squats, lunges, or deadlifts.',
+        howTo: ['Drive through heels, squeeze glutes 2 sec at top, lower smoothly.'],
+        warmup: 'Do right before leg day ramp-up sets.',
+        mistakes: ['Overarching lower back instead of squeezing glutes'],
+        variations: [
+          makeVar('glute-bridge-wu', 'Glute Bridge', 'Bodyweight Glute Bridge', 'Bodyweight / Mat', 'Glute Activation', 'A', 4.7, 'Beginner', '1–2', '10–15 reps', '30 sec', IMG.warmup, 'Pause 2 full seconds squeezing at the top.', 'Saves lower back during heavy hinges.'),
+          makeVar('lat-lunge-wu', 'Lateral Lunge', 'Dynamic Side / Lateral Lunge', 'Bodyweight', 'Groin & Adductors', 'A', 4.5, 'Beginner', '1', '6–8/side', 'None', IMG.lunge, 'Sit hips back gently over the bent leg.', 'Opens hips side-to-side smoothly.')
+        ]
+      },
+      {
+        id: 'swings-circles', name: 'Leg Swings, Arm Circles & Pass-Throughs', bodyPart: 'Warm-Up',
+        primaryMuscles: ['Hip Flexors', 'Shoulders', 'Chest'], secondaryMuscles: ['Upper Back'],
+        sourceNote: 'Recommended across Nike, FOI & Nerd Fitness dynamic warm-up protocols.',
+        whyRanked: 'Lubricates ball-and-socket joints across all planes of motion in under 2 minutes.',
+        howTo: ['Start small and smoothly increase arc as joints warm up.'],
+        warmup: 'Very first movement after light cardio.',
+        mistakes: ['Violent ballistic jerking'],
+        variations: [
+          makeVar('leg-swings', 'Leg Swings', 'Front-to-Back & Side Leg Swings', 'Wall / Rack Support', 'Hip Joint Prep', 'A', 4.6, 'Beginner', '1', '10–15/dir', 'None', IMG.lunge, 'Keep torso upright and swing smoothly.', 'Essential before squats & deadlifts.'),
+          makeVar('arm-circles', 'Arm Circles', 'Arm Circles & Hug Swings', 'Bodyweight', 'Shoulder Mobility', 'A', 4.6, 'Beginner', '1', '10–15 each', 'None', IMG.shoulders, 'Small circles growing to big, then cross-chest hugs.', 'Prevents stiff shoulder pain on bench day.'),
+          makeVar('pvc-pass', 'Stick Pass-Through', 'PVC / Stick Shoulder Pass-Through', 'PVC Pipe / Broomstick', 'Pec & Anterior Delt Prep', 'A', 4.5, 'Beginner', '1', '10 slow', 'None', IMG.shoulders, 'Wide grip, move gently overhead and behind back.', 'Opens tight chest from phone/desk posture.')
+        ]
+      }
+    ];
+
+    // Flatten helper for "All Variations Flat List" view
+    const ALL_VARIATIONS_FLAT = [];
+    EXERCISE_FAMILIES.forEach(fam => {
+      fam.variations.forEach(v => {
+        ALL_VARIATIONS_FLAT.push({ family: fam, variation: v });
+      });
+    });
+
+    // ==================== INDIAN-ONLY RECIPES (20 Families, 50+ Variations!) ====================
+    function makeMealVar(id, label, name, cal, pro, carb, fat, img, tweak, tip) {
+      return { id, label, name, calories: cal, protein: pro, carbs: carb, fat, image: img, tweak, tip };
+    }
+
+    const RECIPE_FAMILIES = [
+      // --------- VEGETARIAN (10 Families) ---------
+      {
+        id: 'paneer-bhurji', name: 'Paneer Bhurji Plate', type: 'veg', meal: 'Breakfast', prepMin: 20, servings: 1,
+        source: 'YourTrainer (Coach Anish, IFCT 2017) & DietGhar benchmarks',
+        summary: 'Classic Indian vegetarian protein anchor—freshly crumbled paneer cooked in onion-tomato-jeera tadka.',
+        ingredients: ['100 g paneer (or firm tofu)', '1 katori thick yellow moong dal', '1 whole-wheat phulka (25 g atta)', '½ cup onion, tomato & capsicum', '1 tsp oil/ghee, jeera, haldi, coriander, green chili'],
+        steps: ['Heat 1 tsp oil and crackle jeera.', 'Sauté onion, chili & capsicum, add tomato + dry spices.', 'Add crumbled paneer, cook gently 3–4 mins, garnish with coriander.', 'Serve with moong dal, phulka & salad.'],
+        variations: [
+          makeMealVar('classic', 'Classic Paneer', 'Paneer Bhurji + Dal & Phulka', 495, 27, 44, 22, IMG.paneer, 'Full-fat homemade paneer gives rich creamy texture.', 'Use a non-stick pan to keep tadka oil to 1 tsp.'),
+          makeMealVar('lowfat-cut', 'Low-Fat Cut', 'Low-Fat Paneer Bhurji + Salad', 360, 29, 28, 12, IMG.paneer, 'Swap regular paneer for low-fat paneer and extra cucumber.', 'Saves ~135 kcal while actually raising protein!'),
+          makeMealVar('tofu-vegan', 'Tofu (Vegan)', 'Spiced Tofu Bhurji + Roti', 330, 22, 34, 11, IMG.paneer, 'Use 120 g extra-firm pressed tofu + extra haldi & kala namak.', 'Nearly half the calories of regular paneer.')
+        ]
+      },
+      {
+        id: 'soya-keema', name: 'Soya Chunk Keema Masala', type: 'veg', meal: 'Lunch & Dinner', prepMin: 25, servings: 1,
+        source: 'YourTrainer & MixAndMatchProtein / DietGhar nutrition estimates',
+        summary: 'Highest plant-protein density dish in Indian cooking—budget-friendly, bold masala, meal-prep champion.',
+        ingredients: ['50 g dry soya chunks/granules (soaked & squeezed)', '1 onion, 2 tomatoes, ginger-garlic paste', '¼ cup green peas', '1 tsp oil, cumin, haldi, Kashmiri chili, garam masala', '2 phulkas or 1 katori rice + curd'],
+        steps: ['Soak soya in hot salted water 10 min, rinse twice, squeeze completely dry & mince.', 'Cook onion + ginger-garlic + tomato + spices until masala thickens.', 'Add minced soya + peas + splash of water, simmer covered 6–8 min.'],
+        variations: [
+          makeMealVar('keema-roti', 'Keema + Roti', 'Soya Keema Masala + 2 Phulkas', 440, 32, 54, 9, IMG.soya, 'Classic North Indian home dinner.', 'Batch cook a big kadhai on Sunday—stays fresh 3 days.'),
+          makeMealVar('keema-bowl', 'Soya Pulao Bowl', 'One-Pot Soya Chunk Pulao + Raita', 490, 35, 58, 11, IMG.soya, 'Cook basmati rice directly in spiced soya masala with curd raita.', 'Fastest 1-pot high-protein tiffin box.'),
+          makeMealVar('lettuce-cups', 'Low-Carb Cut', 'Dry Soya Keema Salad Cups', 290, 28, 22, 7, IMG.soya, 'Skip roti/rice and scoop into crisp lettuce with lemon & onion.', 'Huge 28 g protein for under 300 kcal.')
+        ]
+      },
+      {
+        id: 'moong-chilla', name: 'Moong Dal Chilla', type: 'veg', meal: 'Breakfast', prepMin: 15, servings: 1,
+        source: 'YourTrainer Moong Dal Chilla Calculator (2 stuffed chillas = ~30 g protein, ~490 kcal)',
+        summary: 'Gluten-free, crisp savory yellow lentil crepes—easy to digest and preps in 5 minutes from fridge batter.',
+        ingredients: ['75 g dry yellow moong dal (soaked)', '60 g crumbled paneer (optional stuffing)', 'Green chili, ginger, jeera, onion, salt', '1–2 tsp ghee/oil', 'Mint coriander chutney & curd'],
+        steps: ['Blend soaked drained moong dal with 2–3 tbsp water into thick batter.', 'Mix spices + finely chopped onion.', 'Spread thin on hot tawa, cook golden, add stuffing, fold & serve.'],
+        variations: [
+          makeMealVar('paneer-stuffed', 'Paneer-Stuffed', 'Paneer-Stuffed Moong Dal Chilla (2)', 490, 30, 46, 18, IMG.chilla, '30 g crumbled paneer tucked inside each chilla.', 'Complete amino acids + long-lasting morning fullness.'),
+          makeMealVar('plain-cut', 'Plain (Fat Loss)', 'Plain Moong Dal Chilla (2) + Chutney', 330, 18, 42, 9, IMG.chilla, 'No stuffing—ideal lighter cutting breakfast.', 'Add 150 g curd on side for +15 g bonus protein.'),
+          makeMealVar('sprout-top', 'Sprout-Topped', 'Sprouted Moong Chilla + Chaat Masala', 385, 22, 48, 9, IMG.chilla, 'Sprinkle ¼ cup steamed sprouts + coriander inside.', 'Extra fiber and crunch for zero extra oil.')
+        ]
+      },
+      {
+        id: 'besan-chilla', name: 'Besan Chilla (Gram Flour)', type: 'veg', meal: 'Breakfast', prepMin: 12, servings: 1,
+        source: 'ProteinCalc & MixAndMatchProtein (2 chillas + paneer = 28–32 g protein)',
+        summary: 'Zero-soak instant Indian breakfast made from pantry gram flour, veggies, and ajwain.',
+        ingredients: ['60 g besan', '80 g grated paneer or tofu', 'Water/curd, onion, spinach, green chili', 'Ajwain, haldi, salt, 1 tsp oil'],
+        steps: ['Whisk besan, water/curd, veggies & spices into pourable batter.', 'Spread on non-stick tawa until golden.', 'Stuff with paneer/tofu, fold, press lightly & serve hot.'],
+        variations: [
+          makeMealVar('besan-paneer', 'Paneer-Stuffed', 'Besan Chilla Stuffed with Paneer', 420, 28, 38, 16, IMG.chilla, 'Classic Punjabi-style gym breakfast.', 'Pinch of ajwain makes besan super gentle on stomach.'),
+          makeMealVar('besan-hungcurd', 'With Hung Curd', 'Veggie Besan Chilla + Hung Curd Dip', 365, 26, 40, 10, IMG.chilla, 'Pair plain veggie chillas with 150 g seasoned hung curd.', 'Creamy, tangy, and lighter on fats.')
+        ]
+      },
+      {
+        id: 'rajma-chawal', name: 'Rajma Chawal & Raita', type: 'veg', meal: 'Lunch & Dinner', prepMin: 35, servings: 1,
+        source: 'MixAndMatchProtein (50 g dry rajma + 50 g dry rice + 150 g hung curd raita = ~29 g protein)',
+        summary: 'North India’s ultimate comfort bowl engineered with hung curd raita for complete protein & recovery.',
+        ingredients: ['50 g dry rajma (pressure cooked)', '50 g dry rice', '150 g hung curd / Greek dahi', 'Onion, tomato, ginger-garlic, rajma masala, 1 tsp oil'],
+        steps: ['Make thin onion-tomato-ginger-garlic masala with 1 tsp oil.', 'Simmer cooked rajma, gently mash a spoonful to thicken.', 'Serve over measured rice alongside cucumber-jeera hung curd raita.'],
+        variations: [
+          makeMealVar('classic-rajma', 'Classic Bowl', 'Rajma Chawal + Hung Curd Raita', 540, 29, 74, 12, IMG.rajma, 'Balanced muscle-building lunch bowl.', 'Make rajma & raita the main event—1 neat katori rice.'),
+          makeMealVar('rajma-salad', 'Protein-Boosted', 'Rajma Paneer Salad Bowl', 460, 32, 48, 14, IMG.rajma, 'Swap half the rice for 50 g cubed paneer + cucumber.', 'Lower carb, higher protein for evening meals.')
+        ]
+      },
+      {
+        id: 'sprouts-chaat', name: 'Moong Sprouts Chaat', type: 'veg', meal: 'Snack', prepMin: 10, servings: 1,
+        source: 'YourTrainer Greek Yogurt Sprouts Bowl / Chaat (~18–25 g protein)',
+        summary: 'Zero-cook refreshing tiffin or 5 PM snack loaded with plant protein, fiber, and crunch.',
+        ingredients: ['100 g moong sprouts (steamed optional)', '120–150 g thick hung curd / Greek yogurt', 'Cucumber, tomato, onion, pomegranate', 'Chaat masala, kala namak, lemon, coriander'],
+        steps: ['Lightly steam sprouts 3 min if preferred.', 'Toss with diced veggies, lemon, and spices.', 'Top generously with chilled seasoned curd.'],
+        variations: [
+          makeMealVar('curd-bowl', 'With Hung Curd', 'Greek Curd Sprouts Bowl', 295, 22, 34, 6, IMG.sprouts, 'Topped with 150 g thick hung curd/Greek yogurt.', 'Hits 22 g protein with zero stove cooking!'),
+          makeMealVar('peanut-chaat', 'With Peanuts', 'Desi Sprouts & Roasted Peanut Chaat', 270, 16, 32, 9, IMG.sprouts, 'Swap curd for 20 g roasted peanuts + extra lemon.', 'Great travel-friendly office snack.')
+        ]
+      },
+      {
+        id: 'palak-paneer-tofu', name: 'Palak Paneer / Palak Tofu', type: 'veg', meal: 'Lunch & Dinner', prepMin: 25, servings: 1,
+        source: 'DietGhar & Redcliffe Labs Indian Veg Dinner Guide',
+        summary: 'Iron-rich blanched spinach gravy paired with cubed paneer or tofu and whole-wheat phulka.',
+        ingredients: ['100 g paneer or firm tofu (cubed)', '200 g fresh spinach (blanched & blended)', 'Onion, garlic, green chili, 1 tsp oil, garam masala', '1–2 whole-wheat phulkas'],
+        steps: ['Sauté garlic, green chili & onion in 1 tsp oil.', 'Stir in smooth blanched spinach purée + spices.', 'Add paneer/tofu cubes, simmer 3 min, serve with phulkas.'],
+        variations: [
+          makeMealVar('palak-paneer', 'Classic Paneer', 'Low-Oil Palak Paneer + 2 Phulkas', 450, 25, 42, 19, IMG.paneer, 'Zero heavy cream—pure velvety spinach flavor.', 'Comfort dinner that fits clean macros.'),
+          makeMealVar('palak-tofu', 'Lean Tofu', 'Palak Tofu Stir-Fry + 1 Phulka', 295, 21, 26, 11, IMG.paneer, 'Swap paneer for firm tofu to slash ~155 kcal.', 'Vegan & ultra cutting-friendly.')
+        ]
+      },
+      {
+        id: 'chana-tofu-masala', name: 'Chana Masala & Tofu Bowl', type: 'veg', meal: 'Lunch & Dinner', prepMin: 25, servings: 1,
+        source: 'UltraFitMealz & ProteinCalc (~31 g protein combining 1 cup chana + 100 g tofu)',
+        summary: 'High-fiber chickpeas boosted with firm tofu cubes right inside the same tangy North Indian masala.',
+        ingredients: ['1 cup cooked kala/kabuli chana', '100 g firm tofu (cubed)', 'Onion-tomato-ginger-garlic masala', 'Chana masala, amchur, 1 tsp oil'],
+        steps: ['Prepare tangy onion-tomato masala with amchur & chana spices.', 'Add cooked chana + cubed tofu, simmer 8 min so tofu absorbs gravy.'],
+        variations: [
+          makeMealVar('chana-tofu', 'Chana + Tofu', 'Chole Tofu Masala Bowl', 440, 31, 48, 12, IMG.rajma, 'Tofu triples the meal’s protein without changing flavor.', 'Complete, filling, high-fiber dinner.'),
+          makeMealVar('kala-chana-chaat', 'Kala Chana Salad', 'Kala Chana Chaat + Curd', 340, 19, 44, 7, IMG.sprouts, 'Toss boiled kala chana with cucumber, lemon & curd.', 'Super light summer lunch or tiffin.')
+        ]
+      },
+      {
+        id: 'paneer-tikka-airfry', name: 'Air-Fryer Paneer Tikka', type: 'veg', meal: 'Snack', prepMin: 20, servings: 1,
+        source: 'YourTrainer High-Protein Recipes (~25 g protein snack/meal)',
+        summary: 'Smoky tandoor-style paneer skewers marinated in spiced hung curd—restaurant vibes at home.',
+        ingredients: ['120 g low-fat paneer cubes', '60 g hung curd', 'Bell peppers & onion squares', 'Tandoori spices, kasuri methi, lemon, ½ tsp oil'],
+        steps: ['Coat paneer & veggies in spiced hung curd marinade.', 'Air-fry/grill at 200°C for 10–12 min until edges char lightly.'],
+        variations: [
+          makeMealVar('classic-pt', 'Classic Tandoori', 'Air-Fryer Tandoori Paneer Tikka', 310, 25, 10, 18, IMG.chicken, 'Use low-fat paneer to keep fats low.', 'Eats like a feast while hitting macros.'),
+          makeMealVar('tikka-wrap', 'Roti Roll', 'Paneer Tikka Whole-Wheat Roll', 420, 27, 36, 18, IMG.paneer, 'Wrap smoky paneer inside 1 phulka with mint chutney.', 'Best post-gym grab-and-go wrap.')
+        ]
+      },
+      {
+        id: 'sattu-protein-bowl', name: 'Sattu Drink & Roasted Chana', type: 'veg', meal: 'Snack', prepMin: 5, servings: 1,
+        source: 'ProteinCalc & DietGhar Indian Vegetarian Protein Guide',
+        summary: 'Bihar’s original natural protein shake—roasted Bengal gram flour whisked icy cold in minutes.',
+        ingredients: ['40 g sattu flour (roasted chana flour)', '250 ml chilled water or toned milk', 'Roasted jeera, black salt, mint, lemon juice'],
+        steps: ['Whisk sattu smoothly into chilled water/milk until lump-free.', 'Season with lemon, kala namak, jeera, and fresh mint.'],
+        variations: [
+          makeMealVar('namkeen-sattu', 'Namkeen Masala', 'Chilled Masala Sattu Sherbet', 165, 11, 24, 2, IMG.sprouts, 'Zero added sugar—super refreshing post-walk.', 'Cheapest shelf-stable Indian protein backup.'),
+          makeMealVar('chana-chaas', 'Chana + Chaas', '50g Roasted Chana + Masala Chaas', 240, 15, 32, 4, IMG.sprouts, 'Crunchy bhuna chana paired with cold buttermilk.', 'Easy 15 g protein 4 PM desk snack.')
+        ]
+      },
+
+      // --------- NON-VEGETARIAN (10 Families) ---------
+      {
+        id: 'chicken-tikka', name: 'Grilled Chicken Tikka', type: 'nonveg', meal: 'Lunch & Dinner', prepMin: 30, servings: 1,
+        source: 'Meatigo High-Protein Indian Recipes (~285 kcal, 40 g protein)',
+        summary: 'Juicy boneless chicken breast marinated in thick hung curd and spices—zero cream, maximum lean protein.',
+        ingredients: ['150 g raw chicken breast (cubed)', '50–60 g thick hung curd', 'Ginger-garlic paste, lemon, green chili', 'Spices + ½ tsp oil for brushing', 'Mint chutney & onion rings'],
+        steps: ['Whisk hung curd with ginger-garlic, lemon & spices.', 'Marinate cubed chicken 30 min–2 hrs.', 'Air-fry/grill at 200°C for 12–15 min until lightly charred.'],
+        variations: [
+          makeMealVar('reshmi-malai', 'Reshmi Malai', 'Hung Curd Reshmi Chicken Tikka', 285, 40, 6, 10, IMG.chicken, 'White pepper, cardamom, kasuri methi & tiny cheese pinch.', 'Silky malai taste for just ~285 kcal!'),
+          makeMealVar('tandoori-roti', 'Tandoori + Roti', 'Tandoori Chicken Breast + Phulka', 370, 39, 28, 10, IMG.chicken, 'Kashmiri chili marinade served with 1 phulka + sautéed veg.', 'Classic post-workout lean muscle meal.'),
+          makeMealVar('hariyali-tikka', 'Hariyali Mint', 'Hariyali Coriander-Mint Tikka', 270, 39, 5, 9, IMG.chicken, 'Blended mint, coriander & green chili yogurt marinade.', 'Fresh zingy flavor when you’re bored of red tikka.')
+        ]
+      },
+      {
+        id: 'egg-bhurji', name: 'Masala Egg Bhurji', type: 'nonveg', meal: 'Breakfast', prepMin: 12, servings: 1,
+        source: 'YourTrainer & EZMeal / DietGhar non-veg breakfast macros',
+        summary: 'Fastest high-protein non-veg breakfast in India—street-style spices with bioavailable egg protein.',
+        ingredients: ['2 whole eggs + 3 egg whites (or 3 whole)', '2 slices whole-wheat toast (or 1 phulka)', 'Onion, tomato, green chili, coriander', '1 tsp oil, haldi, jeera, garam masala'],
+        steps: ['Sauté onion, chili & tomato in 1 tsp oil.', 'Add dry spices, pour beaten eggs.', 'Scramble gently on low heat until soft & fluffy.'],
+        variations: [
+          makeMealVar('bhurji-toast', 'Bhurji + Toast', 'Masala Egg Bhurji (2W+3EW) + Toast', 365, 24, 26, 17, IMG.eggs, 'Classic crisp morning combo.', 'Measure oil with a teaspoon to stop hidden fat calories.'),
+          makeMealVar('omelette-spinach', 'Spinach Omelette', 'Palak Masala Omelette (1W+4EW)', 290, 23, 24, 10, IMG.eggs, 'Extra egg whites + baby spinach inside omelette.', 'Ultra-lean fat-loss breakfast.'),
+          makeMealVar('egg-roll', 'Egg Roti Roll', 'High-Protein Egg Bhurji Phulka Roll', 380, 25, 32, 16, IMG.eggs, 'Roll hot bhurji inside 1 phulka with mint chutney.', 'Fastest pre-office grab-and-go meal.')
+        ]
+      },
+      {
+        id: 'fish-curry', name: 'Home-Style Fish Curry', type: 'nonveg', meal: 'Lunch & Dinner', prepMin: 30, servings: 1,
+        source: 'YourTrainer, EZMeal & DietGhar (rohu / surmai / pomfret home curry benchmarks)',
+        summary: 'Omega-3-rich light Indian coastal curry—supports joint recovery and beats fried fish by hundreds of calories.',
+        ingredients: ['150 g lean fish fillets (rohu, surmai, pomfret, basa)', 'Onion, 2 tomatoes, ginger-garlic, curry leaves', '1 tsp mustard/regular oil, haldi, chili, coriander', '1 small katori cooked brown/white rice'],
+        steps: ['Coat fish lightly with haldi, salt & lemon.', 'Simmer spiced onion-tomato-curry leaf base.', 'Slide fish in gently and cook 6–8 min without breaking.'],
+        variations: [
+          makeMealVar('home-curry', 'Home Curry + Rice', 'Home-Style Fish Curry + Brown Rice', 420, 30, 42, 13, IMG.fish, 'Light oil home-style gravy.', 'Never rava-fry fish on a cut—curry keeps it light.'),
+          makeMealVar('tawa-fish', 'Tawa Grilled', 'Lemon-Pepper Tawa Fish + Veg', 240, 30, 4, 11, IMG.fish, 'Pan-sear in 1 tsp oil with ajwain, chili & lemon.', 'Lowest-calorie everyday non-veg protein option.'),
+          makeMealVar('airfry-fingers', 'Air-Fry Fingers', 'Oat-Crusted Air-Fryer Fish Fingers', 320, 37, 22, 8, IMG.fish, 'Basa dipped in egg + spiced pulsed oats, air-fry 10 min.', 'Meatigo’s crispy gym-friendly favorite!')
+        ]
+      },
+      {
+        id: 'prawn-palak', name: 'Garlic Prawn Palak & Stir-Fry', type: 'nonveg', meal: 'Lunch & Dinner', prepMin: 20, servings: 1,
+        source: 'Meatigo High-Protein Indian Style Recipes (~225 kcal, ~35 g protein)',
+        summary: 'Arguably the highest protein-to-calorie dish in Indian cooking—huge 35 g payout for just ~225 kcal.',
+        ingredients: ['150 g cleaned prawns', '125 g blanched spinach purée', 'Garlic, green chili, onion, tomato', '1 tsp oil, cumin, garam masala'],
+        steps: ['Sauté garlic, chili & onion in 1 tsp oil.', 'Add tomato + spinach purée.', 'Simmer prawns just 4 min until pink and snappy.'],
+        variations: [
+          makeMealVar('prawn-palak-std', 'Prawn Palak', 'Garlic Prawn Palak Masala', 225, 35, 8, 6, IMG.soya, 'Pure ultra-lean cutting powerhouse.', 'Stop cooking at 4 mins so prawns stay juicy.'),
+          makeMealVar('prawn-tawa', 'Pepper Tawa', 'Dry Garlic-Pepper Prawn Stir-Fry', 210, 34, 4, 6, IMG.fish, 'Toss directly with black pepper, lemon & curry leaves.', '10-minute weeknight protein bomb.')
+        ]
+      },
+      {
+        id: 'chicken-keema', name: 'Homemade Chicken Keema', type: 'nonveg', meal: 'Lunch & Dinner', prepMin: 25, servings: 1,
+        source: 'NutriticsBySejal & DietGhar Indian non-veg dinner guide',
+        summary: 'Lean minced chicken slow-simmered with green peas, ginger juliennes, and aromatic garam masala.',
+        ingredients: ['150 g lean minced chicken breast', '¼ cup green peas', 'Onion, tomato, ginger-garlic paste', '1 tsp oil, whole spices, garam masala'],
+        steps: ['Cook onion & ginger-garlic in 1 tsp oil.', 'Add minced chicken breaking lumps cleanly until browned.', 'Stir in tomato, spices & peas; simmer covered 10 min.'],
+        variations: [
+          makeMealVar('keema-matar', 'Keema Matar + Roti', 'Chicken Keema Matar + 2 Phulkas', 430, 36, 42, 12, IMG.soya, 'Hearty North Indian dinner comfort.', 'Also tastes unreal folded into morning omelettes.'),
+          makeMealVar('keema-khichdi', 'Chicken Khichdi', 'One-Pot Chicken Moong Khichdi', 470, 35, 50, 11, IMG.fish, 'Pressure cook with moong dal, veggies & mild spices.', 'Easy digestion on late gym nights.')
+        ]
+      },
+      {
+        id: 'dal-egg-curry', name: 'Dal & Boiled Egg Curry', type: 'nonveg', meal: 'Lunch & Dinner', prepMin: 25, servings: 1,
+        source: 'YourTrainer & EZMeal (~25 g protein; eggetarian-friendly)',
+        summary: 'Smart blend of whole eggs + fiber-rich dal—wallet-friendly, comforting, and zero chicken needed.',
+        ingredients: ['2 boiled whole eggs + 1 egg white', '1 katori cooked yellow/masoor dal', 'Onion-tomato-ginger-garlic curry base', '1 tsp oil, spices, 1 phulka'],
+        steps: ['Simmer halved boiled eggs in quick onion-tomato masala.', 'Serve alongside a bowl of thick dal and 1 phulka.'],
+        variations: [
+          makeMealVar('egg-dal-combo', 'Egg Curry + Dal', 'Home-Style Egg Curry + Tadka Dal', 430, 25, 36, 19, IMG.eggs, 'Complete animal + plant protein amino spread.', 'Always keep 1 katori dal for fiber with eggs.'),
+          makeMealVar('egg-light', 'Lighter 2W+2EW', 'Lean Egg Curry (2W+2EW) + Phulka', 370, 24, 28, 15, IMG.eggs, 'Extra boiled egg whites boost protein without yolk fat.', 'Great cutting swap.')
+        ]
+      },
+      {
+        id: 'light-chicken-curry', name: 'Home-Style Chicken Curry', type: 'nonveg', meal: 'Lunch & Dinner', prepMin: 30, servings: 1,
+        source: 'MixAndMatchProtein & DietGhar (150 g cooked chicken + dal + rice)',
+        summary: 'Everyday Indian ghar-ka-khana chicken curry—no heavy restaurant butter or cream, just pure home flavor.',
+        ingredients: ['150 g raw chicken (breast or lean thigh)', 'Onion, tomato, ginger-garlic, curd', '1 tsp oil, whole spices, coriander powder', '1 small katori rice or 2 phulkas'],
+        steps: ['Sauté whole spices, onion & ginger-garlic in 1 tsp oil.', 'Cook chicken with tomato & whisked curd gravy until tender.'],
+        variations: [
+          makeMealVar('home-chicken-rice', 'With Rice + Dal', 'Home Chicken Curry + Dal & Rice', 510, 42, 48, 14, IMG.fish, 'Classic Sunday lunch macros done right.', 'Saves 200+ kcal vs restaurant butter chicken.'),
+          makeMealVar('chicken-stirfry', 'Dry Stir-Fry', 'Peppered Chicken & Veggie Stir-Fry', 310, 36, 12, 11, IMG.chicken, 'Toss chicken strips with capsicum, beans & black pepper.', 'Ready in under 18 minutes.')
+        ]
+      },
+      {
+        id: 'light-mutton', name: 'Light Mutton Rogan Josh / Kofta', type: 'nonveg', meal: 'Lunch & Dinner', prepMin: 40, servings: 1,
+        source: 'Meatigo (~300 kcal, 39 g protein light rogan josh) & EZMeal (keep red meat 1x/week)',
+        summary: 'Rich Kashmiri flavors trimmed down by using lean cuts, curd base, and zero cream.',
+        ingredients: ['150 g lean mutton curry cut or mince', '60 g whisked curd', '1 tsp mustard oil, Kashmiri chili, fennel, dry ginger', 'Whole spices (cloves, cardamom, hing)'],
+        steps: ['Sear lean mutton with whole spices in mustard oil.', 'Stir in Kashmiri chili & whisked curd slowly.', 'Pressure cook 6–7 whistles to thin glossy gravy.'],
+        variations: [
+          makeMealVar('rogan-josh', 'Rogan Josh', 'Light Kashmiri Mutton Rogan Josh', 300, 39, 5, 13, IMG.soya, 'Rich red spice without heavy ghee overload.', 'Enjoy ~1x/week alongside chicken, fish & eggs.'),
+          makeMealVar('mutton-kofta', 'Kofta Curry', 'Light Mutton Kofta Curry', 295, 35, 8, 13, IMG.soya, 'Bind lean mince with 1 tbsp roasted besan instead of bread.', 'Incredible high-protein weekend treat.')
+        ]
+      },
+      {
+        id: 'chicken-salad-bowl', name: 'Grilled Chicken Raita Bowl', type: 'nonveg', meal: 'Snack', prepMin: 15, servings: 1,
+        source: 'MuscleHouse India & DietGhar Indian non-veg snack/dinner plan',
+        summary: 'Crunchy Indian kachumber salad topped with warm spiced chicken strips and chilled cucumber raita.',
+        ingredients: ['120 g cooked grilled/boiled chicken breast', 'Cucumber, tomato, onion, carrot, coriander', '100 g chilled curd/raita', 'Chaat masala & lemon juice'],
+        steps: ['Slice warm grilled chicken over fresh kachumber veggies.', 'Drizzle seasoned curd raita + chaat masala + lemon.'],
+        variations: [
+          makeMealVar('kachumber-bowl', 'Raita Bowl', 'Grilled Chicken Kachumber Bowl', 280, 34, 14, 9, IMG.sprouts, 'Fresh, crisp, huge volume for tiny calories.', 'Best late-night post-gym dinner on a cut.'),
+          makeMealVar('boiled-egg-salad', 'Boiled Egg Snack', '2 Boiled Eggs + Roasted Chana', 245, 17, 18, 11, IMG.eggs, 'Classic pocket-friendly evening fuel.', 'Prep a dozen boiled eggs every Sunday.')
+        ]
+      },
+      {
+        id: 'indian-oats-eggs', name: 'Masala Oats & Egg Combo', type: 'nonveg', meal: 'Breakfast', prepMin: 15, servings: 1,
+        source: 'MuscleHouse India & Scribd 2100 kcal Indian Non-Veg Plan',
+        summary: 'Slow-release savory masala oats topped with soft poached/boiled eggs for steady workout energy.',
+        ingredients: ['40 g rolled oats', '2 boiled/poached eggs + 2 whites', 'Peas, carrot, capsicum, haldi, pepper, salt'],
+        steps: ['Simmer oats with veggies & mild masala spices until creamy.', 'Top with sliced boiled eggs, black pepper & coriander.'],
+        variations: [
+          makeMealVar('savory-oats', 'Savory Masala', 'Masala Oats + Soft Boiled Eggs', 385, 25, 36, 15, IMG.eggs, 'Warm Indian twist on classic gym oats.', 'Long-lasting carbs for heavy morning leg days.'),
+          makeMealVar('whey-oats', 'Sweet Protein Oats', 'Milk Oats + 1 Scoop Whey + 1 Egg', 440, 36, 44, 12, IMG.chilla, 'Cook oats in milk, stir whey once warm, banana slices.', 'Sweet fix hitting 36 g protein before 9 AM.')
+        ]
+      }
+    ];
+
+    // ---- STATE ----
+    const state = {
+      view: 'home',         // 'home' | 'workouts' | 'diets' | 'coach' | 'exercise' | 'recipe'
+      selectedId: null,
+      selectedVarMap: {},   // familyId -> variationId (Amazon-style remembered swatch selection!)
+      selectedMealVarMap: {},
+      wViewMode: 'families', // 'families' | 'flat'
+      savedOnly: false,
+      savedExercises: [],
+      savedRecipes: [],
+      doneExercises: [],
+      wSearch: '',
+      wBodyPart: 'All',
+      wSort: 'rating',
+      dSearch: '',
+      dType: 'all',
+      dMeal: 'All',
+      dSort: 'protein',
+      weightKg: 72,
+      goal: 'muscle',
+      activeSplit: 'ppl',
+      checkedIngredients: {}
+    };
+
+    try {
+      state.savedExercises = JSON.parse(localStorage.getItem('forge_v2_saved_ex') || '[]');
+      state.savedRecipes = JSON.parse(localStorage.getItem('forge_v2_saved_rc') || '[]');
+      state.doneExercises = JSON.parse(localStorage.getItem('forge_v2_done_ex') || '[]');
+    } catch (e) {}
+
+    function persist() {
+      try {
+        localStorage.setItem('forge_v2_saved_ex', JSON.stringify(state.savedExercises));
+        localStorage.setItem('forge_v2_saved_rc', JSON.stringify(state.savedRecipes));
+        localStorage.setItem('forge_v2_done_ex', JSON.stringify(state.doneExercises));
+      } catch (e) {}
+    }
+
+    function getActiveVar(fam) {
+      const vid = state.selectedVarMap[fam.id];
+      return fam.variations.find(v => v.id === vid) || fam.variations[0];
+    }
+    function getActiveMealVar(rfam) {
+      const vid = state.selectedMealVarMap[rfam.id];
+      return rfam.variations.find(v => v.id === vid) || rfam.variations[0];
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast'), m = document.getElementById('toastMsg');
+      if (!t || !m) return;
+      m.textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('opacity-0', 'translate-y-2'), 1900);
+    }
+
+    function updateSavedBadge() {
+      const b = document.getElementById('savedCountBadge');
+      if (b) b.textContent = String(state.savedExercises.length + state.savedRecipes.length);
+    }
+
+    function tierClass(tier) {
+      if (tier === 'S+') return 'tier-sp';
+      if (tier === 'S') return 'tier-s';
+      if (tier === 'A') return 'tier-a';
+      if (tier === 'B') return 'tier-b';
+      if (tier === 'C') return 'tier-c';
+      return 'tier-d';
+    }
+
+    function navigate(view, id = null, opts = {}) {
+      state.view = view;
+      state.selectedId = id;
+      if (opts.bodyPart) state.wBodyPart = opts.bodyPart;
+      if (opts.varId && id) state.selectedVarMap[id] = opts.varId;
+      if (opts.mealVarId && id) state.selectedMealVarMap[id] = opts.mealVarId;
+      if (opts.dType) state.dType = opts.dType;
+      if (opts.wViewMode) state.wViewMode = opts.wViewMode;
+      if (typeof opts.savedOnly === 'boolean') state.savedOnly = opts.savedOnly;
+      const mobileNav = document.getElementById('mobileNav');
+      if (mobileNav) mobileNav.classList.add('hidden');
+      try { window.location.hash = id ? `#/${view}/${id}` : `#/${view}`; } catch (e) {}
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function syncNavHighlight() {
+      const grp = state.view === 'exercise' ? 'workouts' : state.view === 'recipe' ? 'diets' : state.view;
+      document.querySelectorAll('.nav-link, .mobile-nav-link').forEach(btn => {
+        const a = btn.dataset.nav === grp;
+        btn.classList.toggle('bg-amber-500/15', a);
+        btn.classList.toggle('text-amber-400', a);
+        btn.classList.toggle('text-slate-300', !a);
+        btn.classList.toggle('hover:text-white', !a);
+        btn.classList.toggle('hover:bg-surface2', !a);
+      });
+    }
+
+    // ---- HOME ----
+    function renderHome() {
+      const totalMealVars = RECIPE_FAMILIES.reduce((s, f) => s + f.variations.length, 0);
+      const topFamilies = EXERCISE_FAMILIES.filter(f => f.variations.some(v => v.tier === 'S+')).slice(0, 4);
+      const parts = [
+        { name: 'Warm-Up', icon: 'flame' },
+        { name: 'Chest', icon: 'shield' },
+        { name: 'Back', icon: 'layers' },
+        { name: 'Legs', icon: 'footprints' },
+        { name: 'Shoulders', icon: 'compass' },
+        { name: 'Biceps', icon: 'zap' },
+        { name: 'Triceps', icon: 'target' },
+        { name: 'Core & Abs', icon: 'activity' },
+        { name: 'Forearms', icon: 'hand' }
+      ].map(p => {
+        const fams = EXERCISE_FAMILIES.filter(f => f.bodyPart === p.name);
+        const vars = fams.reduce((acc, f) => acc + f.variations.length, 0);
+        return { ...p, fams: fams.length, vars };
+      });
+
+      return `
+        <div class="fade-in">
+          <section class="relative overflow-hidden border-b border-line">
+            <img src="${IMG.hero}" alt="Modern gym interior" class="absolute inset-0 w-full h-full object-cover opacity-40" />
+            <div class="absolute inset-0 bg-gradient-to-r from-base via-base/85 to-base/30"></div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-22">
+              <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-semibold mb-5">
+                  <i data-lucide="layers" class="w-3.5 h-3.5"></i> ${ALL_VARIATIONS_FLAT.length}+ Exercise Variations · ${totalMealVars}+ Indian Meal Styles
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08] mb-5">
+                  Every Exercise.<br />Every <span class="text-amber-400">Variation.</span><br />Real Desi Food.
+                </h1>
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+                  Browse by exercise family and switch variations just like choosing a product color—swap Dumbbell, Barbell, Cable, or Machine instantly with updated ratings, target muscles, form guides &amp; photos.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                  <button data-nav="workouts" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-base font-bold text-sm transition flex items-center gap-2 shadow-lg shadow-amber-500/25">
+                    <i data-lucide="dumbbell" class="w-4 h-4"></i> Full Workout Library (${ALL_VARIATIONS_FLAT.length})
+                  </button>
+                  <button data-nav="diets" class="px-6 py-3 rounded-xl bg-surface2 hover:bg-line border border-line text-white font-semibold text-sm transition flex items-center gap-2">
+                    <i data-lucide="utensils" class="w-4 h-4 text-emerald-400"></i> Indian Diets (${totalMealVars})
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-7 relative z-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+              <div class="bg-surface border border-line rounded-2xl p-4 sm:p-5">
+                <div class="text-2xl sm:text-3xl font-extrabold text-white">${ALL_VARIATIONS_FLAT.length}</div>
+                <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Total Exercise Variations</div>
+              </div>
+              <div class="bg-surface border border-line rounded-2xl p-4 sm:p-5">
+                <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">${EXERCISE_FAMILIES.length}</div>
+                <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Core Lift Families</div>
+              </div>
+              <div class="bg-surface border border-line rounded-2xl p-4 sm:p-5">
+                <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">${totalMealVars}</div>
+                <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Indian Veg &amp; Non-Veg Meals</div>
+              </div>
+              <div class="bg-surface border border-line rounded-2xl p-4 sm:p-5">
+                <div class="text-2xl sm:text-3xl font-extrabold text-white">${state.doneExercises.length}</div>
+                <div class="text-xs sm:text-sm text-slate-400 mt-0.5">Completed Today</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 mt-14">
+            <div class="flex items-end justify-between mb-6 gap-4">
+              <div>
+                <h2 class="text-2xl font-bold text-white tracking-tight">Jump to a Body Part</h2>
+                <p class="text-sm text-slate-400 mt-1">All 9 categories including warm-ups and forearms.</p>
+              </div>
+              <button data-nav-flat="1" class="text-sm font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 shrink-0">
+                Open Full Flat List <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              ${parts.map(p => `
+                <button data-jump-part="${p.name}" class="card-hover bg-surface border border-line rounded-2xl p-4 text-left flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0 text-amber-400">
+                    <i data-lucide="${p.icon}" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-bold text-white text-sm truncate">${p.name}</div>
+                    <div class="text-[11px] font-semibold text-amber-400 mt-0.5">${p.vars} variations</div>
+                    <div class="text-[10px] text-slate-500">${p.fams} families</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="max-w-7xl mx-auto px-4 sm:px-6 mt-14">
+            <h2 class="text-2xl font-bold text-white tracking-tight mb-2">Top S+ Tier Exercise Families</h2>
+            <p class="text-sm text-slate-400 mb-6">Click the variation pills right on any card—just like color swatches on Amazon—or click the card to open its full page.</p>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${topFamilies.map(fam => renderFamilyCard(fam)).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    // ---- FAMILY CARD (with inline Amazon-style variation pills!) ----
+    function renderFamilyCard(fam) {
+      const v = getActiveVar(fam);
+      const key = `${fam.id}:${v.id}`;
+      const saved = state.savedExercises.includes(key);
+      const done = state.doneExercises.includes(key);
+      return `
+        <article class="card-hover bg-surface border border-line rounded-2xl overflow-hidden flex flex-col cursor-pointer group" data-open-family="${fam.id}">
+          <div class="relative aspect-[4/3] overflow-hidden bg-surface2">
+            <img src="${v.image}" alt="${v.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-base/85 via-transparent to-transparent"></div>
+            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md text-xs font-extrabold ${tierClass(v.tier)}">${v.tier}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-base/80 backdrop-blur text-slate-200 border border-white/10">${fam.bodyPart}</span>
+            </div>
+            <div class="absolute top-3 right-3 flex items-center gap-1.5">
+              <button data-save-ex="${key}" class="p-1.5 rounded-lg bg-base/80 backdrop-blur border border-white/10 hover:border-amber-400 transition ${saved ? 'text-amber-400' : 'text-slate-300'}" title="Save variation">
+                <i data-lucide="bookmark" class="w-4 h-4 ${saved ? 'fill-amber-400' : ''}"></i>
+              </button>
+              <button data-done-ex="${key}" class="p-1.5 rounded-lg bg-base/80 backdrop-blur border border-white/10 hover:border-emerald-400 transition ${done ? 'text-emerald-400' : 'text-slate-300'}" title="Mark done today">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs">
+              <span class="inline-flex items-center gap-1 font-bold text-amber-300 bg-base/80 backdrop-blur px-2 py-0.5 rounded-md">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-400"></i> ${v.rating.toFixed(1)}
+              </span>
+              <span class="text-slate-200 bg-base/80 backdrop-blur px-2 py-0.5 rounded-md text-[11px] font-semibold">${fam.variations.length} variations</span>
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <h3 class="font-bold text-white text-base group-hover:text-amber-400 transition leading-snug">${fam.name}</h3>
+            <p class="text-xs text-amber-300/90 font-medium mt-0.5 truncate">${v.name}</p>
+            <p class="text-[11px] text-slate-400 mt-1 line-clamp-1">${v.muscleBias}</p>
+
+            <!-- Amazon-style inline variation pills -->
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              ${fam.variations.map(vv => `
+                <button data-card-var="${fam.id}|${vv.id}" class="swatch-btn px-2 py-0.5 rounded-md text-[10px] font-semibold border ${vv.id === v.id ? 'active text-amber-300 border-amber-500' : 'bg-base border-line text-slate-400 hover:text-white hover:border-slate-500'}">
+                  ${vv.label}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="mt-auto pt-3 flex items-center justify-between text-[11px] text-slate-400 border-t border-line/70">
+              <span class="truncate pr-2">${v.equipment}</span>
+              <span class="font-semibold text-slate-300 shrink-0">${v.sets} × ${v.reps}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // ---- FLAT VARIATION CARD (for Long Full List mode) ----
+    function renderFlatCard(fam, v) {
+      const key = `${fam.id}:${v.id}`;
+      const saved = state.savedExercises.includes(key);
+      const done = state.doneExercises.includes(key);
+      return `
+        <article class="card-hover bg-surface border border-line rounded-xl p-3 flex items-center gap-3.5 cursor-pointer group" data-open-family-var="${fam.id}|${v.id}">
+          <div class="relative w-20 h-16 sm:w-24 sm:h-[72px] rounded-lg overflow-hidden shrink-0 bg-surface2">
+            <img src="${v.image}" alt="${v.name}" class="w-full h-full object-cover group-hover:scale-105 transition" />
+            <span class="absolute top-1 left-1 px-1.5 py-0.2 rounded text-[10px] font-extrabold ${tierClass(v.tier)}">${v.tier}</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${fam.bodyPart}</span>
+              <span class="text-slate-600">•</span>
+              <span class="text-[10px] text-amber-300 font-semibold">${v.equipment}</span>
+              <span class="text-slate-600 hidden sm:inline">•</span>
+              <span class="text-[10px] text-slate-400 hidden sm:inline">${v.difficulty}</span>
+            </div>
+            <h3 class="font-bold text-white text-sm sm:text-base truncate group-hover:text-amber-400 transition">${v.name}</h3>
+            <div class="text-xs text-slate-400 truncate mt-0.5">${v.muscleBias} — <span class="text-slate-300 font-medium">${v.sets} × ${v.reps}</span></div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-amber-300 bg-base px-2 py-1 rounded-lg border border-line">
+              <i data-lucide="star" class="w-3 h-3 fill-amber-400 text-amber-400"></i> ${v.rating.toFixed(1)}
+            </span>
+            <button data-save-ex="${key}" class="p-1.5 rounded-lg bg-base border border-line hover:border-amber-400 transition ${saved ? 'text-amber-400' : 'text-slate-400'}">
+              <i data-lucide="bookmark" class="w-4 h-4 ${saved ? 'fill-amber-400' : ''}"></i>
+            </button>
+            <button data-done-ex="${key}" class="p-1.5 rounded-lg bg-base border border-line hover:border-emerald-400 transition ${done ? 'text-emerald-400' : 'text-slate-400'}">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    // ---- RENDER: WORKOUTS ----
+    function renderWorkouts() {
+      const bodyParts = ['All', 'Warm-Up', 'Chest', 'Back', 'Legs', 'Shoulders', 'Biceps', 'Triceps', 'Core & Abs', 'Forearms'];
+      const q = state.wSearch.trim().toLowerCase();
+
+      if (state.wViewMode === 'flat') {
+        let items = [...ALL_VARIATIONS_FLAT];
+        if (state.wBodyPart !== 'All') items = items.filter(x => x.family.bodyPart === state.wBodyPart);
+        if (state.savedOnly) items = items.filter(x => state.savedExercises.includes(`${x.family.id}:${x.variation.id}`));
+        if (q) {
+          items = items.filter(x =>
+            x.variation.name.toLowerCase().includes(q) ||
+            x.family.name.toLowerCase().includes(q) ||
+            x.family.bodyPart.toLowerCase().includes(q) ||
+            x.variation.muscleBias.toLowerCase().includes(q) ||
+            x.variation.equipment.toLowerCase().includes(q)
+          );
+        }
+        items.sort((a, b) => {
+          if (state.wSort === 'rating') return b.variation.rating - a.variation.rating || TIER_ORDER[a.variation.tier] - TIER_ORDER[b.variation.tier];
+          if (state.wSort === 'tier') return TIER_ORDER[a.variation.tier] - TIER_ORDER[b.variation.tier] || b.variation.rating - a.variation.rating;
+          if (state.wSort === 'difficulty') return DIFF_ORDER[a.variation.difficulty] - DIFF_ORDER[b.variation.difficulty];
+          return a.variation.name.localeCompare(b.variation.name);
+        });
+
+        return renderWorkoutsShell(bodyParts, items.length, `${ALL_VARIATIONS_FLAT.length} total variations`, items.length ? `
+          <div class="space-y-2.5">
+            ${items.map(x => renderFlatCard(x.family, x.variation)).join('')}
+          </div>
+        ` : emptyWorkoutsState());
+      }
+
+      // Families view (with Amazon swatches on every card)
+      let fams = [...EXERCISE_FAMILIES];
+      if (state.wBodyPart !== 'All') fams = fams.filter(f => f.bodyPart === state.wBodyPart);
+      if (state.savedOnly) fams = fams.filter(f => f.variations.some(v => state.savedExercises.includes(`${f.id}:${v.id}`)));
+      if (q) {
+        fams = fams.filter(f =>
+          f.name.toLowerCase().includes(q) ||
+          f.bodyPart.toLowerCase().includes(q) ||
+          f.primaryMuscles.some(m => m.toLowerCase().includes(q)) ||
+          f.variations.some(v => v.name.toLowerCase().includes(q) || v.equipment.toLowerCase().includes(q) || v.muscleBias.toLowerCase().includes(q))
+        );
+      }
+      fams.sort((a, b) => {
+        const va = getActiveVar(a), vb = getActiveVar(b);
+        if (state.wSort === 'rating') return vb.rating - va.rating;
+        if (state.wSort === 'tier') return TIER_ORDER[va.tier] - TIER_ORDER[vb.tier];
+        if (state.wSort === 'difficulty') return DIFF_ORDER[va.difficulty] - DIFF_ORDER[vb.difficulty];
+        return a.name.localeCompare(b.name);
+      });
+
+      const shownVarsCount = fams.reduce((s, f) => s + f.variations.length, 0);
+      return renderWorkoutsShell(bodyParts, fams.length, `${shownVarsCount} variations inside ${fams.length} families`, fams.length ? `
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${fams.map(f => renderFamilyCard(f)).join('')}
+        </div>
+      ` : emptyWorkoutsState());
+    }
+
+    function emptyWorkoutsState() {
+      return `
+        <div class="bg-surface border border-line rounded-2xl p-12 text-center">
+          <i data-lucide="search-x" class="w-10 h-10 text-slate-500 mx-auto mb-3"></i>
+          <div class="font-bold text-white mb-1">No matching exercises found</div>
+          <p class="text-sm text-slate-400 mb-4">Try clearing your search or switching body part filters.</p>
+          <button id="clearWFilters" class="px-4 py-2 rounded-lg bg-amber-500 text-base font-bold text-sm">Reset Filters</button>
+        </div>
+      `;
+    }
+
+    function renderWorkoutsShell(bodyParts, count, subtitle, gridHtml) {
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 fade-in">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+              <h1 class="text-3xl font-extrabold text-white tracking-tight">Complete Exercise Library</h1>
+              <p class="text-sm text-slate-400 mt-1">Switch variation pills on any card like product colors, or toggle <strong class="text-slate-200">Full Flat List</strong> to browse all ${ALL_VARIATIONS_FLAT.length} exercises.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 flex-wrap">
+              <div class="inline-flex rounded-xl bg-surface border border-line p-1">
+                <button data-wmode="families" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.wViewMode === 'families' ? 'bg-amber-500 text-base' : 'text-slate-300 hover:text-white'}">Families + Swatches</button>
+                <button data-wmode="flat" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.wViewMode === 'flat' ? 'bg-amber-500 text-base' : 'text-slate-300 hover:text-white'}">Full Flat List (${ALL_VARIATIONS_FLAT.length})</button>
+              </div>
+              <div class="px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-bold">Done: ${state.doneExercises.length}</div>
+              ${state.doneExercises.length ? `<button id="resetDoneBtn" class="px-2.5 py-2 rounded-xl bg-surface border border-line text-xs text-slate-300 hover:text-white">Reset</button>` : ''}
+            </div>
+          </div>
+
+          <div class="bg-surface border border-line rounded-2xl p-4 mb-6 space-y-4">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="wSearchInput" type="text" value="${state.wSearch.replace(/"/g, '&quot;')}" placeholder="Search lift, variation (smith, cable, dumbbell, pendulum, hack), muscle..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-base border border-line focus:border-amber-500 focus:outline-none text-sm text-white placeholder-slate-500" />
+              </div>
+              <select id="wSortSelect" class="px-3.5 py-2.5 rounded-xl bg-base border border-line focus:border-amber-500 focus:outline-none text-sm text-slate-200 font-medium">
+                <option value="rating" ${state.wSort === 'rating' ? 'selected' : ''}>Sort: Rating (High → Low)</option>
+                <option value="tier" ${state.wSort === 'tier' ? 'selected' : ''}>Sort: Tier (S+ → D)</option>
+                <option value="difficulty" ${state.wSort === 'difficulty' ? 'selected' : ''}>Sort: Difficulty (Easy → Hard)</option>
+                <option value="alpha" ${state.wSort === 'alpha' ? 'selected' : ''}>Sort: Alphabetical (A–Z)</option>
+              </select>
+              <button id="wSavedOnlyBtn" class="px-4 py-2.5 rounded-xl border text-sm font-medium transition flex items-center justify-center gap-1.5 shrink-0 ${state.savedOnly ? 'bg-amber-500/20 border-amber-500 text-amber-300' : 'bg-base border-line text-slate-300 hover:border-slate-500'}">
+                <i data-lucide="bookmark" class="w-4 h-4"></i> Saved
+              </button>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              ${bodyParts.map(bp => `
+                <button data-wpart="${bp}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${state.wBodyPart === bp ? 'bg-amber-500 border-amber-500 text-base' : 'bg-base border-line text-slate-300 hover:border-slate-500'}">${bp}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-400 mb-4 font-medium">Showing <span class="text-white font-bold">${count}</span> — ${subtitle}</div>
+          ${gridHtml}
+        </div>
+      `;
+    }
+
+    // ---- EXERCISE DETAIL PAGE (with Amazon-style Variation Swatch Selector!) ----
+    function renderExerciseDetail(famId) {
+      const fam = EXERCISE_FAMILIES.find(f => f.id === famId);
+      if (!fam) return renderWorkouts();
+      const v = getActiveVar(fam);
+      const key = `${fam.id}:${v.id}`;
+      const saved = state.savedExercises.includes(key);
+      const done = state.doneExercises.includes(key);
+      const related = EXERCISE_FAMILIES.filter(f => f.bodyPart === fam.bodyPart && f.id !== fam.id).slice(0, 3);
+
+      return `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 fade-in">
+          <button data-nav="workouts" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 hover:text-amber-400 transition mb-6">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Workouts
+          </button>
+
+          <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <div class="lg:col-span-6">
+              <div class="relative rounded-3xl overflow-hidden border border-line bg-surface aspect-[4/3]">
+                <img src="${v.image}" alt="${v.name}" class="w-full h-full object-cover" />
+                <div class="absolute top-4 left-4 flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-lg text-sm font-extrabold ${tierClass(v.tier)}">${v.tier} Tier</span>
+                  <span class="px-3 py-1 rounded-lg text-xs font-semibold bg-base/80 backdrop-blur text-white border border-white/10">${fam.bodyPart}</span>
+                </div>
+              </div>
+              <div class="mt-4 bg-surface border border-line rounded-2xl p-4 flex items-start gap-3">
+                <i data-lucide="award" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-0.5">Science &amp; Rating Source</div>
+                  <p class="text-xs text-slate-300 leading-relaxed">${fam.sourceNote}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-5">
+              <div>
+                <div class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-1">${fam.name} Family</div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">${v.name}</h1>
+                <div class="flex flex-wrap items-center gap-2.5 mt-3">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-sm font-bold">
+                    <i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i> ${v.rating.toFixed(1)} / 5.0
+                  </span>
+                  <span class="px-3 py-1 rounded-full bg-surface2 border border-line text-slate-200 text-xs font-semibold">${v.difficulty}</span>
+                  <span class="px-3 py-1 rounded-full bg-surface2 border border-line text-slate-200 text-xs font-semibold">${v.equipment}</span>
+                </div>
+              </div>
+
+              <!-- AMAZON-STYLE VARIATION SELECTOR -->
+              <div class="bg-surface border border-line rounded-2xl p-4">
+                <div class="text-xs text-slate-400 mb-2.5">
+                  Select Variation: <strong class="text-white">${v.label}</strong>
+                  <span class="text-slate-500 ml-1">(${fam.variations.length} options)</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  ${fam.variations.map(vv => `
+                    <button data-select-var="${fam.id}|${vv.id}" class="swatch-btn p-2 rounded-xl border text-left flex items-center gap-2 ${vv.id === v.id ? 'active' : 'bg-base border-line hover:border-slate-500'}">
+                      <img src="${vv.image}" alt="${vv.label}" class="w-10 h-8 rounded object-cover shrink-0" />
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold ${vv.id === v.id ? 'text-amber-300' : 'text-white'} truncate">${vv.label}</div>
+                        <div class="text-[10px] text-slate-400">${vv.tier} • ★${vv.rating.toFixed(1)}</div>
+                      </div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3">
+                <button data-done-ex="${key}" class="flex-1 min-w-[160px] px-5 py-3 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 ${done ? 'bg-emerald-500 text-slate-950' : 'bg-amber-500 hover:bg-amber-400 text-base'}">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i> ${done ? 'Completed Today' : 'Mark Done Today'}
+                </button>
+                <button data-save-ex="${key}" class="px-5 py-3 rounded-xl border font-semibold text-sm transition flex items-center justify-center gap-2 ${saved ? 'bg-amber-500/15 border-amber-500 text-amber-300' : 'bg-surface border-line text-white hover:border-slate-500'}">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${saved ? 'fill-amber-400' : ''}"></i> ${saved ? 'Saved' : 'Save'}
+                </button>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3">
+                <div class="bg-surface border border-line rounded-2xl p-3 text-center"><div class="text-[11px] uppercase text-slate-400 font-semibold">Sets</div><div class="text-lg font-extrabold text-white">${v.sets}</div></div>
+                <div class="bg-surface border border-line rounded-2xl p-3 text-center"><div class="text-[11px] uppercase text-slate-400 font-semibold">Reps</div><div class="text-lg font-extrabold text-white">${v.reps}</div></div>
+                <div class="bg-surface border border-line rounded-2xl p-3 text-center"><div class="text-[11px] uppercase text-slate-400 font-semibold">Rest</div><div class="text-lg font-extrabold text-white">${v.rest}</div></div>
+              </div>
+
+              <div class="bg-surface border border-line rounded-2xl p-4 space-y-2.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-200 flex items-center gap-1.5"><i data-lucide="crosshair" class="w-4 h-4 text-amber-400"></i> Target Muscles</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-200 text-xs font-bold">Bias: ${v.muscleBias}</span>
+                  ${fam.primaryMuscles.map(m => `<span class="px-2.5 py-1 rounded-lg bg-surface2 border border-line text-slate-200 text-xs font-semibold">${m}</span>`).join('')}
+                  ${fam.secondaryMuscles.map(m => `<span class="px-2.5 py-1 rounded-lg bg-base border border-line text-slate-400 text-xs">${m}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-5 mt-8">
+            <div class="bg-surface border border-line rounded-2xl p-6">
+              <h2 class="text-lg font-bold text-white mb-3 flex items-center gap-2"><i data-lucide="list-ordered" class="w-5 h-5 text-amber-400"></i> How to Perform</h2>
+              <p class="text-sm text-amber-200/90 bg-amber-500/10 border border-amber-500/25 rounded-xl p-3 mb-4"><strong>Variation Cue:</strong> ${v.extraCue}</p>
+              <ol class="space-y-3">
+                ${fam.howTo.map((step, i) => `
+                  <li class="flex gap-3 text-sm text-slate-300 leading-relaxed">
+                    <span class="w-6 h-6 rounded-full bg-amber-500/15 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                    <span>${step}</span>
+                  </li>
+                `).join('')}
+              </ol>
+            </div>
+            <div class="space-y-5">
+              <div class="bg-surface border border-line rounded-2xl p-6">
+                <h2 class="text-base font-bold text-white mb-2 flex items-center gap-2"><i data-lucide="flame" class="w-4 h-4 text-orange-400"></i> Warm-Up Protocol</h2>
+                <p class="text-sm text-slate-300 leading-relaxed">${fam.warmup}</p>
+              </div>
+              <div class="bg-surface border border-line rounded-2xl p-6">
+                <h2 class="text-base font-bold text-white mb-2 flex items-center gap-2"><i data-lucide="alert-triangle" class="w-4 h-4 text-red-400"></i> Common Mistakes</h2>
+                <ul class="space-y-1.5">${fam.mistakes.map(m => `<li class="text-sm text-slate-300 flex gap-2"><span class="text-red-400 font-bold">×</span><span>${m}</span></li>`).join('')}</ul>
+              </div>
+              <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-6">
+                <h2 class="text-base font-bold text-amber-300 mb-1 flex items-center gap-2"><i data-lucide="message-square-quote" class="w-4 h-4"></i> Coach's Take on This Variation</h2>
+                <p class="text-sm text-amber-100/90 leading-relaxed">${v.coachNote}</p>
+              </div>
+            </div>
+          </div>
+
+          ${related.length ? `
+            <section class="mt-12">
+              <h2 class="text-xl font-bold text-white mb-4">More ${fam.bodyPart} Families</h2>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">${related.map(r => renderFamilyCard(r)).join('')}</div>
+            </section>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // ---- RECIPE CARD (with inline variation pills!) ----
+    function renderRecipeCard(fam) {
+      const v = getActiveMealVar(fam);
+      const key = `${fam.id}:${v.id}`;
+      const saved = state.savedRecipes.includes(key);
+      const isVeg = fam.type === 'veg';
+      return `
+        <article class="card-hover bg-surface border border-line rounded-2xl overflow-hidden flex flex-col cursor-pointer group" data-open-recipe="${fam.id}">
+          <div class="relative aspect-[4/3] overflow-hidden bg-surface2">
+            <img src="${v.image}" alt="${v.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div class="absolute inset-0 bg-gradient-to-t from-base/85 via-transparent to-transparent"></div>
+            <div class="absolute top-3 left-3 flex items-center gap-2">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold bg-base/85 backdrop-blur border ${isVeg ? 'border-emerald-500/50 text-emerald-300' : 'border-red-500/50 text-red-300'}">
+                <span class="${isVeg ? 'indian-dot-veg' : 'indian-dot-nonveg'}"></span>${isVeg ? 'VEG' : 'NON-VEG'}
+              </span>
+              <span class="px-2 py-1 rounded-md text-[11px] font-semibold bg-base/80 backdrop-blur text-slate-200 border border-white/10">${fam.meal}</span>
+            </div>
+            <button data-save-rc="${key}" class="absolute top-3 right-3 p-1.5 rounded-lg bg-base/80 backdrop-blur border border-white/10 hover:border-amber-400 transition ${saved ? 'text-amber-400' : 'text-slate-300'}">
+              <i data-lucide="bookmark" class="w-4 h-4 ${saved ? 'fill-amber-400' : ''}"></i>
+            </button>
+            <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+              <div class="px-2.5 py-1 rounded-lg bg-amber-500 text-base font-extrabold text-xs shadow">${v.protein}g Protein</div>
+              <div class="px-2 py-1 rounded-lg bg-base/80 backdrop-blur text-slate-200 text-xs font-medium flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3 text-amber-400"></i> ${fam.prepMin}m</div>
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col">
+            <h3 class="font-bold text-white text-base group-hover:text-amber-400 transition leading-snug">${fam.name}</h3>
+            <p class="text-xs text-amber-300/90 font-medium truncate mt-0.5">${v.name}</p>
+            <div class="flex flex-wrap gap-1.5 mt-3">
+              ${fam.variations.map(vv => `
+                <button data-card-mvar="${fam.id}|${vv.id}" class="swatch-btn px-2 py-0.5 rounded-md text-[10px] font-semibold border ${vv.id === v.id ? 'active text-amber-300 border-amber-500' : 'bg-base border-line text-slate-400 hover:text-white'}">${vv.label}</button>
+              `).join('')}
+            </div>
+            <div class="mt-auto pt-3 grid grid-cols-3 gap-2 text-center text-[11px] border-t border-line/70">
+              <div><span class="text-slate-400">Cal</span> <strong class="text-slate-200">${v.calories}</strong></div>
+              <div><span class="text-slate-400">Carbs</span> <strong class="text-slate-200">${v.carbs}g</strong></div>
+              <div><span class="text-slate-400">Fat</span> <strong class="text-slate-200">${v.fat}g</strong></div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // ---- RENDER: DIETS ----
+    function renderDiets() {
+      const meals = ['All', 'Breakfast', 'Lunch & Dinner', 'Snack'];
+      let list = [...RECIPE_FAMILIES];
+      if (state.savedOnly) list = list.filter(f => f.variations.some(v => state.savedRecipes.includes(`${f.id}:${v.id}`)));
+      if (state.dType !== 'all') list = list.filter(f => f.type === state.dType);
+      if (state.dMeal !== 'All') list = list.filter(f => f.meal === state.dMeal);
+      if (state.dSearch.trim()) {
+        const q = state.dSearch.toLowerCase();
+        list = list.filter(f =>
+          f.name.toLowerCase().includes(q) ||
+          f.summary.toLowerCase().includes(q) ||
+          f.ingredients.some(i => i.toLowerCase().includes(q)) ||
+          f.variations.some(v => v.name.toLowerCase().includes(q))
+        );
+      }
+      list.sort((a, b) => {
+        const va = getActiveMealVar(a), vb = getActiveMealVar(b);
+        if (state.dSort === 'protein') return vb.protein - va.protein;
+        if (state.dSort === 'calories') return va.calories - vb.calories;
+        return a.prepMin - b.prepMin;
+      });
+      const shownMealVars = list.reduce((s, f) => s + f.variations.length, 0);
+      const mult = state.goal === 'fatloss' ? 1.8 : state.goal === 'maintain' ? 1.6 : 2.0;
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 fade-in">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1"><i data-lucide="leaf" class="w-3.5 h-3.5"></i> 100% Indian Recipes · With Meal Swatches</div>
+              <h1 class="text-3xl font-extrabold text-white tracking-tight">Veg &amp; Non-Veg Gym Diets</h1>
+              <p class="text-sm text-slate-400 mt-1">Toggle recipe styles (Classic / Low-Cal Cut / Vegan Swap) right on the card or open its full page.</p>
+            </div>
+            <div class="bg-surface border border-line rounded-2xl p-4 flex flex-wrap items-center gap-3 shrink-0">
+              <div><div class="text-[10px] uppercase text-slate-400 font-bold mb-1">Weight (kg)</div><input id="weightInput" type="number" min="35" max="160" value="${state.weightKg}" class="w-20 px-2.5 py-1.5 rounded-lg bg-base border border-line text-white font-bold text-sm focus:border-amber-500 focus:outline-none" /></div>
+              <div><div class="text-[10px] uppercase text-slate-400 font-bold mb-1">Goal</div>
+                <select id="goalSelect" class="px-2.5 py-1.5 rounded-lg bg-base border border-line text-white text-xs font-semibold focus:border-amber-500 focus:outline-none">
+                  <option value="maintain" ${state.goal === 'maintain' ? 'selected' : ''}>Fitness (1.6 g/kg)</option>
+                  <option value="fatloss" ${state.goal === 'fatloss' ? 'selected' : ''}>Fat Loss (1.8 g/kg)</option>
+                  <option value="muscle" ${state.goal === 'muscle' ? 'selected' : ''}>Muscle Gain (2.0 g/kg)</option>
+                </select>
+              </div>
+              <div class="pl-3 border-l border-line"><div class="text-[10px] uppercase text-slate-400 font-bold">Daily Target</div><div id="proteinTargetOut" class="text-xl font-extrabold text-amber-400">${Math.round(state.weightKg * mult)}g <span class="text-xs font-medium text-slate-400">/ day</span></div></div>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-line rounded-2xl p-4 mb-6 space-y-4">
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                <input id="dSearchInput" type="text" value="${state.dSearch.replace(/"/g, '&quot;')}" placeholder="Search Indian dish (paneer, soya, chicken, prawns, fish, rajma, oats)..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-base border border-line focus:border-amber-500 focus:outline-none text-sm text-white placeholder-slate-500" />
+              </div>
+              <select id="dSortSelect" class="px-3.5 py-2.5 rounded-xl bg-base border border-line focus:border-amber-500 focus:outline-none text-sm text-slate-200 font-medium">
+                <option value="protein" ${state.dSort === 'protein' ? 'selected' : ''}>Sort: Protein (High → Low)</option>
+                <option value="calories" ${state.dSort === 'calories' ? 'selected' : ''}>Sort: Calories (Low → High)</option>
+                <option value="prep" ${state.dSort === 'prep' ? 'selected' : ''}>Sort: Prep Time (Fastest)</option>
+              </select>
+              <button id="dSavedOnlyBtn" class="px-4 py-2.5 rounded-xl border text-sm font-medium transition flex items-center justify-center gap-1.5 shrink-0 ${state.savedOnly ? 'bg-amber-500/20 border-amber-500 text-amber-300' : 'bg-base border-line text-slate-300'}"><i data-lucide="bookmark" class="w-4 h-4"></i> Saved</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <button data-dtype="all" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${state.dType === 'all' ? 'bg-amber-500 border-amber-500 text-base' : 'bg-base border-line text-slate-300'}">All (${RECIPE_FAMILIES.length})</button>
+                <button data-dtype="veg" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition inline-flex items-center gap-1.5 ${state.dType === 'veg' ? 'bg-emerald-500 border-emerald-500 text-slate-950' : 'bg-base border-line text-emerald-300'}"><span class="indian-dot-veg"></span> Veg Only</button>
+                <button data-dtype="nonveg" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition inline-flex items-center gap-1.5 ${state.dType === 'nonveg' ? 'bg-red-500 border-red-500 text-white' : 'bg-base border-line text-red-300'}"><span class="indian-dot-nonveg"></span> Non-Veg Only</button>
+              </div>
+              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                ${meals.map(m => `<button data-dmeal="${m}" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition ${state.dMeal === m ? 'bg-surface2 border-amber-400 text-amber-300' : 'bg-base border-line text-slate-400 hover:text-white'}">${m}</button>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="text-xs text-slate-400 mb-4 font-medium">Showing <span class="text-white font-bold">${list.length}</span> recipe families (${shownMealVars} total meal variations)</div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">${list.map(r => renderRecipeCard(r)).join('')}</div>
+        </div>
+      `;
+    }
+
+    // ---- RECIPE DETAIL PAGE (with Amazon-style Style Selector!) ----
+    function renderRecipeDetail(famId) {
+      const fam = RECIPE_FAMILIES.find(x => x.id === famId);
+      if (!fam) return renderDiets();
+      const v = getActiveMealVar(fam);
+      const key = `${fam.id}:${v.id}`;
+      const saved = state.savedRecipes.includes(key);
+      const isVeg = fam.type === 'veg';
+      const totalG = v.protein + v.carbs + v.fat;
+      const pPct = Math.round((v.protein / totalG) * 100), cPct = Math.round((v.carbs / totalG) * 100), fPct = Math.max(0, 100 - pPct - cPct);
+
+      return `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 fade-in">
+          <button data-nav="diets" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 hover:text-amber-400 transition mb-6"><i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Indian Diets</button>
+          <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            <div class="lg:col-span-6">
+              <div class="relative rounded-3xl overflow-hidden border border-line bg-surface aspect-[4/3]">
+                <img src="${v.image}" alt="${v.name}" class="w-full h-full object-cover" />
+                <div class="absolute top-4 left-4 flex items-center gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-base/85 backdrop-blur border ${isVeg ? 'border-emerald-500/60 text-emerald-300' : 'border-red-500/60 text-red-300'}">
+                    <span class="${isVeg ? 'indian-dot-veg' : 'indian-dot-nonveg'}"></span>${isVeg ? 'VEGETARIAN' : 'NON-VEGETARIAN'}
+                  </span>
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-3 px-1">Source: ${fam.source}.</p>
+            </div>
+            <div class="lg:col-span-6 space-y-5">
+              <div>
+                <div class="text-xs uppercase tracking-widest text-emerald-400 font-bold mb-1">${fam.name} · ${fam.meal}</div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">${v.name}</h1>
+                <p class="text-slate-300 text-sm mt-2">${fam.summary}</p>
+              </div>
+
+              <!-- Amazon-style Style Selector -->
+              <div class="bg-surface border border-line rounded-2xl p-4">
+                <div class="text-xs text-slate-400 mb-2.5">Select Style / Prep: <strong class="text-white">${v.label}</strong></div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                  ${fam.variations.map(vv => `
+                    <button data-select-mvar="${fam.id}|${vv.id}" class="swatch-btn p-2.5 rounded-xl border text-left ${vv.id === v.id ? 'active' : 'bg-base border-line hover:border-slate-500'}">
+                      <div class="text-xs font-bold ${vv.id === v.id ? 'text-amber-300' : 'text-white'} truncate">${vv.label}</div>
+                      <div class="text-[10px] text-slate-400 mt-0.5">${vv.protein}g P · ${vv.calories} kcal</div>
+                    </button>
+                  `).join('')}
+                </div>
+                <p class="text-xs text-amber-200/90 mt-3 bg-amber-500/10 border border-amber-500/20 rounded-lg p-2.5"><strong>Style tweak:</strong> ${v.tweak}</p>
+              </div>
+
+              <div class="grid grid-cols-4 gap-2.5">
+                <div class="bg-amber-500/15 border border-amber-500/40 rounded-2xl p-3 text-center"><div class="text-[11px] font-bold uppercase text-amber-300">Protein</div><div class="text-xl font-extrabold text-white">${v.protein}g</div></div>
+                <div class="bg-surface border border-line rounded-2xl p-3 text-center"><div class="text-[11px] font-semibold uppercase text-slate-400">Calories</div><div class="text-xl font-extrabold text-white">${v.calories}</div></div>
+                <div class="bg-surface border border-line rounded-2xl p-3 text-center"><div class="text-[11px] font-semibold uppercase text-slate-400">Carbs</div><div class="text-xl font-extrabold text-white">${v.carbs}g</div></div>
+                <div class="bg-surface border border-line rounded-2xl p-3 text-center"><div class="text-[11px] font-semibold uppercase text-slate-400">Fats</div><div class="text-xl font-extrabold text-white">${v.fat}g</div></div>
+              </div>
+
+              <div class="bg-surface border border-line rounded-2xl p-4">
+                <div class="flex justify-between text-xs font-medium text-slate-300 mb-2"><span>Protein ${pPct}%</span><span>Carbs ${cPct}%</span><span>Fat ${fPct}%</span></div>
+                <div class="h-2.5 rounded-full overflow-hidden flex bg-base"><div style="width:${pPct}%" class="bg-amber-400"></div><div style="width:${cPct}%" class="bg-sky-400"></div><div style="width:${fPct}%" class="bg-emerald-400"></div></div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button data-save-rc="${key}" class="px-5 py-2.5 rounded-xl border text-sm font-bold transition inline-flex items-center gap-2 ${saved ? 'bg-amber-500/15 border-amber-500 text-amber-300' : 'bg-amber-500 text-base'}">
+                  <i data-lucide="bookmark" class="w-4 h-4 ${saved ? 'fill-amber-400' : ''}"></i> ${saved ? 'Saved' : 'Save This Style'}
+                </button>
+                <span class="text-xs text-slate-400"><i data-lucide="clock" class="w-3.5 h-3.5 inline text-amber-400"></i> ${fam.prepMin} mins prep/cook</span>
+              </div>
+
+              <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-4">
+                <div class="text-xs font-bold uppercase text-emerald-300 mb-1">Desi Kitchen Tip</div>
+                <p class="text-sm text-emerald-100/90">${v.tip}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-12 gap-6 mt-8">
+            <div class="md:col-span-5 bg-surface border border-line rounded-2xl p-6">
+              <h2 class="text-lg font-bold text-white mb-4">Ingredients Checklist</h2>
+              <ul class="space-y-2.5">
+                ${fam.ingredients.map((ing, idx) => {
+                  const k = `${fam.id}_${idx}`;
+                  const checked = !!state.checkedIngredients[k];
+                  return `<li class="flex items-start gap-2.5 text-sm cursor-pointer select-none" data-check-ing="${k}"><span class="mt-0.5 w-4 h-4 rounded border flex items-center justify-center shrink-0 ${checked ? 'bg-emerald-500 border-emerald-500 text-slate-950' : 'border-slate-500 bg-base'}">${checked ? '<i data-lucide="check" class="w-3 h-3"></i>' : ''}</span><span class="${checked ? 'line-through text-slate-500' : 'text-slate-200'}">${ing}</span></li>`;
+                }).join('')}
+              </ul>
+            </div>
+            <div class="md:col-span-7 bg-surface border border-line rounded-2xl p-6">
+              <h2 class="text-lg font-bold text-white mb-4">Cooking Method</h2>
+              <ol class="space-y-3.5">${fam.steps.map((s, i) => `<li class="flex gap-3 text-sm text-slate-300"><span class="w-6 h-6 rounded-full bg-amber-500/15 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">${i + 1}</span><span>${s}</span></li>`).join('')}</ol>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ---- COACH'S DESK ----
+    function renderCoach() {
+      const splits = {
+        ppl: {
+          title: 'Push / Pull / Legs (5–6 Days/Week)',
+          note: 'Best if you train consistently and love hitting each muscle twice a week.',
+          days: [
+            { day: 'Push', focus: 'Chest, Side Delts, Triceps', moves: ['Machine Chest Press (S+)', 'Incline DB Press (A)', 'Cable Lateral Raise (S+)', 'Overhead Cable Triceps Ext (S+)', 'Cable Bar Pressdown (A)'] },
+            { day: 'Pull', focus: 'Lats, Mid-Back, Rear Delts, Biceps', moves: ['Neutral-Grip Lat Pulldown (S+)', 'Chest-Supported T-Bar Row (S)', 'Reverse Cable Crossover (S)', 'Bayesian Cable Curl (S+)', 'Machine Preacher Curl (S)'] },
+            { day: 'Legs', focus: 'Quads, Hams, Glutes, Calves', moves: ['Seated Leg Curl (S)', 'Hack Squat / Smith Squat (S+)', 'Barbell RDL (A)', 'Walking Lunge (S+)', 'Standing Calf Raise (S)'] },
+            { day: 'Rest & Steps', focus: 'Recovery + 8k–10k Steps', moves: ['Mobility, 7–8 hrs sleep, hit protein target'] }
+          ]
+        },
+        ul: {
+          title: 'Upper / Lower (4 Days/Week)',
+          note: 'Ideal for busy schedules—hits everything 2x/week with maximum recovery.',
+          days: [
+            { day: 'Upper A', focus: 'Horizontal Focus', moves: ['Converging Machine Press (S+)', 'Chest-Supported Row (S)', 'Cable Lateral Raise (S+)', 'Bayesian Curl (S+)', 'Overhead Cable Ext (S+)'] },
+            { day: 'Lower A', focus: 'Quad & Calf Focus', moves: ['Seated Leg Curl (S)', 'High-Bar Back Squat (S)', 'Leg Extension (A)', 'Standing Calf Raise (S)', 'Cable Rope Crunch (S)'] },
+            { day: 'Upper B', focus: 'Vertical Focus', moves: ['Incline DB Press (A)', 'Wide-Grip Lat Pulldown (S)', 'Machine Shoulder Press (A)', 'Reverse Pec Deck (S)', 'EZ-Bar Skull Crusher (S)'] },
+            { day: 'Lower B', focus: 'Glute & Ham Focus', moves: ['Romanian Deadlift (A)', 'Bulgarian Split Squat (S)', 'Machine Hip Abduction (S)', 'Standing Calf Raise (S)', 'Hanging Leg Raise (A)'] }
+          ]
+        }
+      };
+      const cs = splits[state.activeSplit];
+      return `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10 fade-in space-y-10">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-widest text-amber-400 mb-1">Personal Guide &amp; Splits</div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Coach's Desk</h1>
+            <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">The exact training splits, golden rules, and Indian kitchen swaps I use to keep lifting simple and sustainable.</p>
+          </div>
+          <section class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${[
+              { n: '01', t: 'Dynamic Warm-Up First', d: 'Always spend 5–8 min on World’s Greatest Stretch, Squat-to-Stand, leg swings, and ramp-up sets. Static stretching goes after lifting.' },
+              { n: '02', t: 'Chase the Deep Stretch', d: 'Controlled eccentrics and pausing gently in the stretched bottom consistently rank S+ for muscle growth.' },
+              { n: '03', t: 'Add 1 Rep or 2.5 kg', d: 'Pick variations you feel pain-free and track them every week. Boring consistency beats flashy muscle-confusion.' },
+              { n: '04', t: 'Anchor Desi Meals', d: 'Start every Indian plate with 25–40 g protein (soya, paneer, hung curd, eggs, chicken, fish, prawns) before piling on rice/roti.' },
+              { n: '05', t: 'Measure Tadka Oil', d: 'Free-pouring oil sneaks in 45 kcal per teaspoon. Use a spoon and favor grilling, air-frying, tawa-roast, and light curries.' },
+              { n: '06', t: 'Respect Recovery', d: '7–8 hrs sleep and daily walks fix more plateaus than extra junk volume.' }
+            ].map(r => `<div class="bg-surface border border-line rounded-2xl p-5"><div class="text-2xl font-extrabold text-amber-500/40 mb-2">${r.n}</div><h3 class="font-bold text-white mb-1.5">${r.t}</h3><p class="text-xs sm:text-sm text-slate-400 leading-relaxed">${r.d}</p></div>`).join('')}
+          </section>
+          <section class="bg-surface border border-line rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+              <div><h2 class="text-xl font-bold text-white">${cs.title}</h2><p class="text-sm text-slate-400 mt-1">${cs.note}</p></div>
+              <div class="flex gap-2">
+                <button data-split="ppl" class="px-4 py-2 rounded-xl text-xs font-bold border ${state.activeSplit === 'ppl' ? 'bg-amber-500 border-amber-500 text-base' : 'bg-base border-line text-slate-300'}">PPL</button>
+                <button data-split="ul" class="px-4 py-2 rounded-xl text-xs font-bold border ${state.activeSplit === 'ul' ? 'bg-amber-500 border-amber-500 text-base' : 'bg-base border-line text-slate-300'}">Upper / Lower</button>
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">${cs.days.map(d => `<div class="bg-base border border-line rounded-2xl p-4"><div class="font-bold text-amber-400 text-sm">${d.day}</div><div class="text-[11px] text-slate-400 mb-3">${d.focus}</div><ul class="space-y-1.5">${d.moves.map(m => `<li class="text-xs text-slate-200 flex gap-1.5"><span class="text-amber-500">•</span><span>${m}</span></li>`).join('')}</ul></div>`).join('')}</div>
+          </section>
+        </div>
+      `;
+    }
+
+    // ---- RENDER & BIND ----
+    function render() {
+      syncNavHighlight();
+      updateSavedBadge();
+      const root = document.getElementById('appRoot');
+      if (!root) return;
+      if (state.view === 'home') root.innerHTML = renderHome();
+      else if (state.view === 'workouts') root.innerHTML = renderWorkouts();
+      else if (state.view === 'diets') root.innerHTML = renderDiets();
+      else if (state.view === 'coach') root.innerHTML = renderCoach();
+      else if (state.view === 'exercise') root.innerHTML = renderExerciseDetail(state.selectedId);
+      else if (state.view === 'recipe') root.innerHTML = renderRecipeDetail(state.selectedId);
+      if (window.lucide && lucide.createIcons) lucide.createIcons();
+      bindEvents();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('[data-jump-part]').forEach(b => b.addEventListener('click', () => navigate('workouts', null, { bodyPart: b.dataset.jumpPart, savedOnly: false })));
+      document.querySelectorAll('[data-nav-flat]').forEach(b => b.addEventListener('click', () => navigate('workouts', null, { wViewMode: 'flat', bodyPart: 'All', savedOnly: false })));
+      document.querySelectorAll('[data-wmode]').forEach(b => b.addEventListener('click', () => { state.wViewMode = b.dataset.wmode; render(); }));
+
+      // Inline Amazon variation swatch click on card (updates card image & specs without navigating!)
+      document.querySelectorAll('[data-card-var]').forEach(b => b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const [famId, varId] = b.dataset.cardVar.split('|');
+        state.selectedVarMap[famId] = varId;
+        render();
+      }));
+      document.querySelectorAll('[data-card-mvar]').forEach(b => b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const [famId, varId] = b.dataset.cardMvar.split('|');
+        state.selectedMealVarMap[famId] = varId;
+        render();
+      }));
+
+      // Variation selector on Detail Pages
+      document.querySelectorAll('[data-select-var]').forEach(b => b.addEventListener('click', () => {
+        const [famId, varId] = b.dataset.selectVar.split('|');
+        state.selectedVarMap[famId] = varId;
+        render();
+      }));
+      document.querySelectorAll('[data-select-mvar]').forEach(b => b.addEventListener('click', () => {
+        const [famId, varId] = b.dataset.selectMvar.split('|');
+        state.selectedMealVarMap[famId] = varId;
+        render();
+      }));
+
+      // Open detail pages
+      document.querySelectorAll('[data-open-family]').forEach(c => c.addEventListener('click', (e) => {
+        if (e.target.closest('[data-save-ex]') || e.target.closest('[data-done-ex]') || e.target.closest('[data-card-var]')) return;
+        navigate('exercise', c.dataset.openFamily);
+      }));
+      document.querySelectorAll('[data-open-family-var]').forEach(c => c.addEventListener('click', (e) => {
+        if (e.target.closest('[data-save-ex]') || e.target.closest('[data-done-ex]')) return;
+        const [fid, vid] = c.dataset.openFamilyVar.split('|');
+        navigate('exercise', fid, { varId: vid });
+      }));
+      document.querySelectorAll('[data-open-recipe]').forEach(c => c.addEventListener('click', (e) => {
+        if (e.target.closest('[data-save-rc]') || e.target.closest('[data-card-mvar]')) return;
+        navigate('recipe', c.dataset.openRecipe);
+      }));
+
+      // Save / Done toggles
+      document.querySelectorAll('[data-save-ex]').forEach(b => b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const k = b.dataset.saveEx, i = state.savedExercises.indexOf(k);
+        if (i >= 0) { state.savedExercises.splice(i, 1); showToast('Removed from saved'); }
+        else { state.savedExercises.push(k); showToast('Variation saved!'); }
+        persist(); render();
+      }));
+      document.querySelectorAll('[data-done-ex]').forEach(b => b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const k = b.dataset.doneEx, i = state.doneExercises.indexOf(k);
+        if (i >= 0) { state.doneExercises.splice(i, 1); showToast('Unmarked'); }
+        else { state.doneExercises.push(k); showToast('Marked done today!'); }
+        persist(); render();
+      }));
+      document.querySelectorAll('[data-save-rc]').forEach(b => b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const k = b.dataset.saveRc, i = state.savedRecipes.indexOf(k);
+        if (i >= 0) { state.savedRecipes.splice(i, 1); showToast('Recipe removed'); }
+        else { state.savedRecipes.push(k); showToast('Meal style saved!'); }
+        persist(); render();
+      }));
+
+      document.querySelectorAll('#appRoot [data-nav]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.nav)));
+
+      // Search / filters / sort
+      const ws = document.getElementById('wSearchInput');
+      if (ws) ws.addEventListener('input', (e) => { state.wSearch = e.target.value; const p = e.target.selectionStart; render(); const n = document.getElementById('wSearchInput'); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (_) {} } });
+      const wso = document.getElementById('wSortSelect');
+      if (wso) wso.addEventListener('change', (e) => { state.wSort = e.target.value; render(); });
+      document.querySelectorAll('[data-wpart]').forEach(b => b.addEventListener('click', () => { state.wBodyPart = b.dataset.wpart; render(); }));
+      const wsb = document.getElementById('wSavedOnlyBtn');
+      if (wsb) wsb.addEventListener('click', () => { state.savedOnly = !state.savedOnly; render(); });
+      const rd = document.getElementById('resetDoneBtn');
+      if (rd) rd.addEventListener('click', () => { state.doneExercises = []; persist(); showToast('Cleared today’s log'); render(); });
+      const cw = document.getElementById('clearWFilters');
+      if (cw) cw.addEventListener('click', () => { state.wSearch = ''; state.wBodyPart = 'All'; state.savedOnly = false; render(); });
+
+      const ds = document.getElementById('dSearchInput');
+      if (ds) ds.addEventListener('input', (e) => { state.dSearch = e.target.value; const p = e.target.selectionStart; render(); const n = document.getElementById('dSearchInput'); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (_) {} } });
+      const dso = document.getElementById('dSortSelect');
+      if (dso) dso.addEventListener('change', (e) => { state.dSort = e.target.value; render(); });
+      document.querySelectorAll('[data-dtype]').forEach(b => b.addEventListener('click', () => { state.dType = b.dataset.dtype; render(); }));
+      document.querySelectorAll('[data-dmeal]').forEach(b => b.addEventListener('click', () => { state.dMeal = b.dataset.dmeal; render(); }));
+      const dsb = document.getElementById('dSavedOnlyBtn');
+      if (dsb) dsb.addEventListener('click', () => { state.savedOnly = !state.savedOnly; render(); });
+
+      const wi = document.getElementById('weightInput'), gs = document.getElementById('goalSelect'), po = document.getElementById('proteinTargetOut');
+      const upP = () => { const w = Math.max(35, Math.min(160, Number(wi.value) || 72)); state.weightKg = w; state.goal = gs.value; const m = state.goal === 'fatloss' ? 1.8 : state.goal === 'maintain' ? 1.6 : 2.0; if (po) po.innerHTML = `${Math.round(w * m)}g <span class="text-xs font-medium text-slate-400">/ day</span>`; };
+      if (wi && gs) { wi.addEventListener('input', upP); gs.addEventListener('change', upP); }
+
+      document.querySelectorAll('[data-check-ing]').forEach(li => li.addEventListener('click', () => { state.checkedIngredients[li.dataset.checkIng] = !state.checkedIngredients[li.dataset.checkIng]; render(); }));
+      document.querySelectorAll('[data-split]').forEach(b => b.addEventListener('click', () => { state.activeSplit = b.dataset.split; render(); }));
+    }
+
+    document.querySelectorAll('header [data-nav], footer [data-nav]').forEach(b => b.addEventListener('click', () => navigate(b.dataset.nav, null, { savedOnly: false })));
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileNav').classList.toggle('hidden'));
+    document.getElementById('savedToggleBtn').addEventListener('click', () => { if (state.view === 'diets') navigate('diets', null, { savedOnly: !state.savedOnly }); else navigate('workouts', null, { savedOnly: true }); });
+
+    function readHash() {
+      const h = (window.location.hash || '').replace(/^#\/?/, '');
+      if (!h) return;
+      const p = h.split('/');
+      if (p[0] === 'exercise' && p[1]) { state.view = 'exercise'; state.selectedId = p[1]; }
+      else if (p[0] === 'recipe' && p[1]) { state.view = 'recipe'; state.selectedId = p[1]; }
+      else if (['home', 'workouts', 'diets', 'coach'].includes(p[0])) { state.view = p[0]; state.selectedId = null; }
+    }
+    window.addEventListener('hashchange', () => { readHash(); render(); });
+    readHash();
+    render();
+  </script>
+</body>
+</html>
